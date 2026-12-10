@@ -1,0 +1,1308 @@
+{
+  "generated_at": "2026-12-10T13:32:53+05:00",
+  "dataset_id": "pneumonia",
+  "task_name": "disease class",
+  "classes": [
+    "NORMAL",
+    "BACTERIA",
+    "VIRUS"
+  ],
+  "discovery_integrity": {
+    "available_datasets": [
+      "pneumonia"
+    ],
+    "available_tasks": {
+      "pneumonia": [
+        "pneumonia presence",
+        "disease class"
+      ]
+    },
+    "info_yaml_total_samples": 5856,
+    "info_yaml_input_size": [
+      1,
+      224,
+      224
+    ],
+    "info_yaml_splits": {
+      "train": 4415,
+      "val": 817,
+      "test": 624
+    },
+    "info_yaml_original_splits": {
+      "train": 5232,
+      "val": 0,
+      "test": 624
+    },
+    "info_dict_splits": {
+      "train": 4415,
+      "val": 817,
+      "test": 624
+    },
+    "tiff_count": 5856,
+    "hdf5_keys": [
+      "images"
+    ],
+    "hdf5_images_shape": [
+      5856,
+      224,
+      224
+    ],
+    "hdf5_images_dtype": "uint8",
+    "annotations_rows": 5856
+  },
+  "split_class_balance": {
+    "train": {
+      "total": 4415,
+      "counts": {
+        "NORMAL": 1161,
+        "BACTERIA": 2107,
+        "VIRUS": 1147
+      },
+      "proportions": {
+        "NORMAL": 0.26296715741789356,
+        "BACTERIA": 0.4772366930917327,
+        "VIRUS": 0.2597961494903737
+      },
+      "imbalance_ratio_max_min": 1.836965998256321
+    },
+    "val": {
+      "total": 817,
+      "counts": {
+        "NORMAL": 188,
+        "BACTERIA": 431,
+        "VIRUS": 198
+      },
+      "proportions": {
+        "NORMAL": 0.23011015911872704,
+        "BACTERIA": 0.5275397796817626,
+        "VIRUS": 0.2423500611995104
+      },
+      "imbalance_ratio_max_min": 2.2925531914893615
+    },
+    "test": {
+      "total": 624,
+      "counts": {
+        "NORMAL": 234,
+        "BACTERIA": 242,
+        "VIRUS": 148
+      },
+      "proportions": {
+        "NORMAL": 0.375,
+        "BACTERIA": 0.38782051282051283,
+        "VIRUS": 0.23717948717948717
+      },
+      "imbalance_ratio_max_min": 1.635135135135135
+    }
+  },
+  "original_split_class_balance": {
+    "train": {
+      "total": 5232,
+      "counts": {
+        "NORMAL": 1349,
+        "BACTERIA": 2538,
+        "VIRUS": 1345
+      },
+      "proportions": {
+        "NORMAL": 0.25783639143730885,
+        "BACTERIA": 0.48509174311926606,
+        "VIRUS": 0.2570718654434251
+      },
+      "imbalance_ratio_max_min": 1.8869888475836432
+    },
+    "test": {
+      "total": 624,
+      "counts": {
+        "NORMAL": 234,
+        "BACTERIA": 242,
+        "VIRUS": 148
+      },
+      "proportions": {
+        "NORMAL": 0.375,
+        "BACTERIA": 0.38782051282051283,
+        "VIRUS": 0.23717948717948717
+      },
+      "imbalance_ratio_max_min": 1.635135135135135
+    }
+  },
+  "split_distribution_chi2": {
+    "train_vs_val": {
+      "chi2": 7.299177216919372,
+      "dof": 2,
+      "p_value": 0.026001823508968083,
+      "cramers_v": 0.037351073332299346
+    },
+    "train_vs_test": {
+      "chi2": 35.252644449809004,
+      "dof": 2,
+      "p_value": 2.2130209306063958e-08,
+      "cramers_v": 0.08364185793519155
+    },
+    "val_vs_test": {
+      "chi2": 40.18842838160392,
+      "dof": 2,
+      "p_value": 1.8758307841034733e-09,
+      "cramers_v": 0.16700078825148157
+    }
+  },
+  "nested_subsets": {
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "per_seed": {
+      "42": {
+        "0.10": {
+          "total": 442,
+          "counts": {
+            "NORMAL": 116,
+            "BACTERIA": 211,
+            "VIRUS": 115
+          },
+          "proportions": {
+            "NORMAL": 0.26244343891402716,
+            "BACTERIA": 0.47737556561085975,
+            "VIRUS": 0.26018099547511314
+          },
+          "imbalance_ratio_max_min": 1.8347826086956522
+        },
+        "0.25": {
+          "total": 1104,
+          "counts": {
+            "NORMAL": 290,
+            "BACTERIA": 527,
+            "VIRUS": 287
+          },
+          "proportions": {
+            "NORMAL": 0.26268115942028986,
+            "BACTERIA": 0.4773550724637681,
+            "VIRUS": 0.259963768115942
+          },
+          "imbalance_ratio_max_min": 1.8362369337979094
+        },
+        "0.50": {
+          "total": 2208,
+          "counts": {
+            "NORMAL": 580,
+            "BACTERIA": 1054,
+            "VIRUS": 574
+          },
+          "proportions": {
+            "NORMAL": 0.26268115942028986,
+            "BACTERIA": 0.4773550724637681,
+            "VIRUS": 0.259963768115942
+          },
+          "imbalance_ratio_max_min": 1.8362369337979094
+        },
+        "1.00": {
+          "total": 4415,
+          "counts": {
+            "NORMAL": 1161,
+            "BACTERIA": 2107,
+            "VIRUS": 1147
+          },
+          "proportions": {
+            "NORMAL": 0.26296715741789356,
+            "BACTERIA": 0.4772366930917327,
+            "VIRUS": 0.2597961494903737
+          },
+          "imbalance_ratio_max_min": 1.836965998256321
+        }
+      },
+      "123": {
+        "0.10": {
+          "total": 442,
+          "counts": {
+            "NORMAL": 116,
+            "BACTERIA": 211,
+            "VIRUS": 115
+          },
+          "proportions": {
+            "NORMAL": 0.26244343891402716,
+            "BACTERIA": 0.47737556561085975,
+            "VIRUS": 0.26018099547511314
+          },
+          "imbalance_ratio_max_min": 1.8347826086956522
+        },
+        "0.25": {
+          "total": 1104,
+          "counts": {
+            "NORMAL": 290,
+            "BACTERIA": 527,
+            "VIRUS": 287
+          },
+          "proportions": {
+            "NORMAL": 0.26268115942028986,
+            "BACTERIA": 0.4773550724637681,
+            "VIRUS": 0.259963768115942
+          },
+          "imbalance_ratio_max_min": 1.8362369337979094
+        },
+        "0.50": {
+          "total": 2208,
+          "counts": {
+            "NORMAL": 580,
+            "BACTERIA": 1054,
+            "VIRUS": 574
+          },
+          "proportions": {
+            "NORMAL": 0.26268115942028986,
+            "BACTERIA": 0.4773550724637681,
+            "VIRUS": 0.259963768115942
+          },
+          "imbalance_ratio_max_min": 1.8362369337979094
+        },
+        "1.00": {
+          "total": 4415,
+          "counts": {
+            "NORMAL": 1161,
+            "BACTERIA": 2107,
+            "VIRUS": 1147
+          },
+          "proportions": {
+            "NORMAL": 0.26296715741789356,
+            "BACTERIA": 0.4772366930917327,
+            "VIRUS": 0.2597961494903737
+          },
+          "imbalance_ratio_max_min": 1.836965998256321
+        }
+      },
+      "2026": {
+        "0.10": {
+          "total": 442,
+          "counts": {
+            "NORMAL": 116,
+            "BACTERIA": 211,
+            "VIRUS": 115
+          },
+          "proportions": {
+            "NORMAL": 0.26244343891402716,
+            "BACTERIA": 0.47737556561085975,
+            "VIRUS": 0.26018099547511314
+          },
+          "imbalance_ratio_max_min": 1.8347826086956522
+        },
+        "0.25": {
+          "total": 1104,
+          "counts": {
+            "NORMAL": 290,
+            "BACTERIA": 527,
+            "VIRUS": 287
+          },
+          "proportions": {
+            "NORMAL": 0.26268115942028986,
+            "BACTERIA": 0.4773550724637681,
+            "VIRUS": 0.259963768115942
+          },
+          "imbalance_ratio_max_min": 1.8362369337979094
+        },
+        "0.50": {
+          "total": 2208,
+          "counts": {
+            "NORMAL": 580,
+            "BACTERIA": 1054,
+            "VIRUS": 574
+          },
+          "proportions": {
+            "NORMAL": 0.26268115942028986,
+            "BACTERIA": 0.4773550724637681,
+            "VIRUS": 0.259963768115942
+          },
+          "imbalance_ratio_max_min": 1.8362369337979094
+        },
+        "1.00": {
+          "total": 4415,
+          "counts": {
+            "NORMAL": 1161,
+            "BACTERIA": 2107,
+            "VIRUS": 1147
+          },
+          "proportions": {
+            "NORMAL": 0.26296715741789356,
+            "BACTERIA": 0.4772366930917327,
+            "VIRUS": 0.2597961494903737
+          },
+          "imbalance_ratio_max_min": 1.836965998256321
+        }
+      }
+    },
+    "jaccard_25pct_overlap": {
+      "42_vs_123": 0.12595614482406936,
+      "42_vs_2026": 0.14641744548286603,
+      "123_vs_2026": 0.14285714285714285
+    }
+  },
+  "image_intensity_stats": {
+    "train": {
+      "overall": {
+        "n_images": 4415,
+        "pixel_mean": 88.18692922092039,
+        "pixel_std": 75.4826277321906,
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "pixel_median": 93.0,
+        "pixel_iqr": 158.0,
+        "pixel_q05": 0.0,
+        "pixel_q95": 199.0,
+        "frac_zero": 0.3144823403951048,
+        "frac_255": 8.040102011925948e-05,
+        "per_img_mean_avg": 88.1869291445947,
+        "per_img_mean_std": 20.66497594905647,
+        "per_img_std_avg": 72.09145228816861,
+        "per_img_std_std": 8.56786797383782
+      },
+      "by_class": {
+        "NORMAL": {
+          "n_images": 1161,
+          "pixel_mean": 100.80273047829435,
+          "pixel_std": 73.53560186491836,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 111.0,
+          "pixel_iqr": 153.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 206.0,
+          "frac_zero": 0.23594126967647525,
+          "frac_255": 0.00018675004724111866,
+          "per_img_mean_avg": 100.80273031058957,
+          "per_img_mean_std": 16.156046471817348,
+          "per_img_std_avg": 71.51523979771866,
+          "per_img_std_std": 5.6601571676135976
+        },
+        "BACTERIA": {
+          "n_images": 2107,
+          "pixel_mean": 83.28330243371524,
+          "pixel_std": 74.25874985442432,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 84.0,
+          "pixel_iqr": 154.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 194.0,
+          "frac_zero": 0.33276129533297655,
+          "frac_255": 2.7922595236480925e-05,
+          "per_img_mean_avg": 83.28330235963304,
+          "per_img_mean_std": 20.271068116986022,
+          "per_img_std_avg": 70.84960758804878,
+          "per_img_std_std": 9.15307747533737
+        },
+        "VIRUS": {
+          "n_images": 1147,
+          "pixel_mean": 84.42493827133895,
+          "pixel_std": 78.15713771308482,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 85.0,
+          "pixel_iqr": 159.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 201.0,
+          "frac_zero": 0.36040424540838567,
+          "frac_255": 6.915500507090368e-05,
+          "per_img_mean_avg": 84.4249382833865,
+          "per_img_mean_std": 20.131757566188316,
+          "per_img_std_avg": 74.95592437584502,
+          "per_img_std_std": 9.211944016203969
+        }
+      }
+    },
+    "val": {
+      "overall": {
+        "n_images": 817,
+        "pixel_mean": 87.25982719529826,
+        "pixel_std": 75.33552821209952,
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "pixel_median": 91.0,
+        "pixel_iqr": 158.0,
+        "pixel_q05": 0.0,
+        "pixel_q95": 198.0,
+        "frac_zero": 0.3162920863724927,
+        "frac_255": 7.801181212999275e-05,
+        "per_img_mean_avg": 87.25982703368842,
+        "per_img_mean_std": 20.124653890691228,
+        "per_img_std_avg": 72.08443474273494,
+        "per_img_std_std": 8.618258023679575
+      },
+      "by_class": {
+        "NORMAL": {
+          "n_images": 188,
+          "pixel_mean": 99.61874573840507,
+          "pixel_std": 73.81902315834095,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 110.0,
+          "pixel_iqr": 158.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 206.0,
+          "frac_zero": 0.24200802536772686,
+          "frac_255": 0.00021106555986756404,
+          "per_img_mean_avg": 99.61874551975981,
+          "per_img_mean_std": 15.240129111660266,
+          "per_img_std_avg": 72.02019161873676,
+          "per_img_std_std": 5.484400305260857
+        },
+        "BACTERIA": {
+          "n_images": 431,
+          "pixel_mean": 83.0314162361943,
+          "pixel_std": 74.07722952645224,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 82.0,
+          "pixel_iqr": 154.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 193.0,
+          "frac_zero": 0.32951375427636254,
+          "frac_255": 1.766404067427435e-05,
+          "per_img_mean_avg": 83.03141608536934,
+          "per_img_mean_std": 19.080982181964746,
+          "per_img_std_avg": 70.99022048808582,
+          "per_img_std_std": 9.15099169760836
+        },
+        "VIRUS": {
+          "n_images": 198,
+          "pixel_mean": 84.72936475726654,
+          "pixel_std": 78.1607662844538,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 86.0,
+          "pixel_iqr": 159.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 203.0,
+          "frac_zero": 0.35804392779839206,
+          "frac_255": 8.304102891156462e-05,
+          "per_img_mean_avg": 84.72936462633538,
+          "per_img_mean_std": 21.627180285203558,
+          "per_img_std_avg": 74.52728348548966,
+          "per_img_std_std": 9.330295721100052
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "n_images": 624,
+        "pixel_mean": 86.78087187586874,
+        "pixel_std": 75.09636200347022,
+        "pixel_min": 0,
+        "pixel_max": 255,
+        "pixel_median": 92.0,
+        "pixel_iqr": 156.0,
+        "pixel_q05": 0.0,
+        "pixel_q95": 199.0,
+        "frac_zero": 0.31483492209984953,
+        "frac_255": 6.001311281724228e-05,
+        "per_img_mean_avg": 86.78087182534047,
+        "per_img_mean_std": 20.672663409857897,
+        "per_img_std_avg": 71.76355851002229,
+        "per_img_std_std": 7.880118288922907
+      },
+      "by_class": {
+        "NORMAL": {
+          "n_images": 234,
+          "pixel_mean": 98.21119871726735,
+          "pixel_std": 75.61180428418255,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 108.0,
+          "pixel_iqr": 164.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 209.0,
+          "frac_zero": 0.2510647989163614,
+          "frac_255": 7.086167800453515e-05,
+          "per_img_mean_avg": 98.21119879046057,
+          "per_img_mean_std": 20.404145566779988,
+          "per_img_std_avg": 72.48380701766055,
+          "per_img_std_std": 6.84934749274817
+        },
+        "BACTERIA": {
+          "n_images": 242,
+          "pixel_mean": 78.37345560157172,
+          "pixel_std": 71.05342937439089,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 76.0,
+          "pixel_iqr": 146.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 187.0,
+          "frac_zero": 0.33874398480983303,
+          "frac_255": 2.4706421824928317e-06,
+          "per_img_mean_avg": 78.37345558355662,
+          "per_img_mean_std": 15.98220758115269,
+          "per_img_std_avg": 68.83770564370904,
+          "per_img_std_std": 7.384385162596468
+        },
+        "VIRUS": {
+          "n_images": 148,
+          "pixel_mean": 82.45586010217009,
+          "pixel_std": 78.37056098957781,
+          "pixel_min": 0,
+          "pixel_max": 255,
+          "pixel_median": 81.0,
+          "pixel_iqr": 158.0,
+          "pixel_q05": 0.0,
+          "pixel_q95": 201.0,
+          "frac_zero": 0.37656610891822945,
+          "frac_255": 0.0001369503671400993,
+          "per_img_mean_avg": 82.4558598028647,
+          "per_img_mean_std": 19.623124934426244,
+          "per_img_std_avg": 75.40895204286318,
+          "per_img_std_std": 8.388549225922096
+        }
+      }
+    }
+  },
+  "train_class_kruskal_wallis": {
+    "per_image_mean": {
+      "H": 671.9008240401222,
+      "p_value": 1.254844370180202e-146,
+      "class_medians": {
+        "NORMAL": 100.00611877441406,
+        "BACTERIA": 81.34674072265625,
+        "VIRUS": 82.2627944946289
+      }
+    },
+    "per_image_std": {
+      "H": 213.1513024892679,
+      "p_value": 5.185405920526873e-47,
+      "class_medians": {
+        "NORMAL": 71.73005676269531,
+        "BACTERIA": 71.54387664794922,
+        "VIRUS": 75.94156646728516
+      }
+    },
+    "border_10pct_mean": {
+      "H": 294.74745941750444,
+      "p_value": 9.917504586392506e-65,
+      "class_medians": {
+        "NORMAL": 26.52402114868164,
+        "BACTERIA": 19.25118064880371,
+        "VIRUS": 15.548717498779297
+      }
+    },
+    "border_10pct_frac_zero": {
+      "H": 199.012518266834,
+      "p_value": 6.095098711687835e-44,
+      "class_medians": {
+        "NORMAL": 0.6487961296129613,
+        "BACTERIA": 0.6486273627362736,
+        "VIRUS": 0.7051642664266426
+      }
+    },
+    "original_image_ratio": {
+      "H": 1388.8728951991677,
+      "p_value": 2.5708857378743866e-302,
+      "class_medians": {
+        "NORMAL": 1.2234273318872018,
+        "BACTERIA": 1.4796380090497738,
+        "VIRUS": 1.5060240963855422
+      }
+    },
+    "original_width": {
+      "H": 1548.006677690972,
+      "p_value": 0.0,
+      "class_medians": {
+        "NORMAL": 1636.0,
+        "BACTERIA": 1132.0,
+        "VIRUS": 1264.0
+      }
+    },
+    "original_height": {
+      "H": 1806.387449871198,
+      "p_value": 0.0,
+      "class_medians": {
+        "NORMAL": 1322.0,
+        "BACTERIA": 760.0,
+        "VIRUS": 824.0
+      }
+    }
+  },
+  "exact_duplicates_sha256": {
+    "duplicate_groups": 27,
+    "total_images_in_duplicate_groups": 56,
+    "total_duplicate_pairs": 31,
+    "pair_counts": {
+      "train-train": 26,
+      "val-val": 2,
+      "test-test": 3,
+      "train-val": 0,
+      "train-test": 0,
+      "val-test": 0,
+      "label_mismatch_pairs": 0
+    },
+    "val_images_exact_match_train": 0,
+    "test_images_exact_match_train": 0,
+    "test_images_exact_match_val": 0
+  },
+  "near_duplicates_phash": {
+    "d_le_0": {
+      "total_pairs": 34,
+      "train-train": 28,
+      "val-val": 2,
+      "test-test": 3,
+      "train-val": 1,
+      "train-test": 0,
+      "val-test": 0,
+      "label_mismatch_pairs": 2,
+      "val_images_matching_train": 1,
+      "test_images_matching_train": 0,
+      "test_images_matching_val": 0
+    },
+    "d_le_2": {
+      "total_pairs": 97,
+      "train-train": 62,
+      "val-val": 3,
+      "test-test": 6,
+      "train-val": 13,
+      "train-test": 9,
+      "val-test": 4,
+      "label_mismatch_pairs": 25,
+      "val_images_matching_train": 11,
+      "test_images_matching_train": 9,
+      "test_images_matching_val": 4
+    },
+    "d_le_4": {
+      "total_pairs": 922,
+      "train-train": 530,
+      "val-val": 25,
+      "test-test": 17,
+      "train-val": 179,
+      "train-test": 139,
+      "val-test": 32,
+      "label_mismatch_pairs": 254,
+      "val_images_matching_train": 103,
+      "test_images_matching_train": 76,
+      "test_images_matching_val": 28
+    },
+    "d_le_6": {
+      "total_pairs": 6940,
+      "train-train": 3939,
+      "val-val": 129,
+      "test-test": 100,
+      "train-val": 1405,
+      "train-test": 1159,
+      "val-test": 208,
+      "label_mismatch_pairs": 2336,
+      "val_images_matching_train": 343,
+      "test_images_matching_train": 275,
+      "test_images_matching_val": 121
+    }
+  },
+  "near_duplicates_dhash": {
+    "d_le_0": {
+      "total_pairs": 522,
+      "train-train": 294,
+      "val-val": 11,
+      "test-test": 9,
+      "train-val": 107,
+      "train-test": 81,
+      "val-test": 20,
+      "label_mismatch_pairs": 166,
+      "val_images_matching_train": 54,
+      "test_images_matching_train": 48,
+      "test_images_matching_val": 16
+    },
+    "d_le_2": {
+      "total_pairs": 21727,
+      "train-train": 11651,
+      "val-val": 389,
+      "test-test": 404,
+      "train-val": 4202,
+      "train-test": 4300,
+      "val-test": 781,
+      "label_mismatch_pairs": 9305,
+      "val_images_matching_train": 322,
+      "test_images_matching_train": 276,
+      "test_images_matching_val": 191
+    },
+    "d_le_4": {
+      "total_pairs": 197106,
+      "train-train": 107563,
+      "val-val": 3415,
+      "test-test": 3353,
+      "train-val": 38624,
+      "train-test": 37500,
+      "val-test": 6651,
+      "label_mismatch_pairs": 90968,
+      "val_images_matching_train": 597,
+      "test_images_matching_train": 475,
+      "test_images_matching_val": 387
+    },
+    "d_le_6": {
+      "total_pairs": 784111,
+      "train-train": 430712,
+      "val-val": 14513,
+      "test-test": 12041,
+      "train-val": 158292,
+      "train-test": 142203,
+      "val-test": 26350,
+      "label_mismatch_pairs": 378973,
+      "val_images_matching_train": 753,
+      "test_images_matching_train": 582,
+      "test_images_matching_val": 528
+    }
+  },
+  "patient_leakage": {
+    "total_rows": 5856,
+    "total_unique_patient_ids": 3081,
+    "patient_id_dtype": "int64",
+    "patient_id_nulls": 0,
+    "patients_spanning_multiple_classes": 809,
+    "patients_spanning_multiple_filename_prefixes": 809,
+    "by_medimeta_split": {
+      "train": {
+        "n_images": 4415,
+        "unique_patients": 2252,
+        "imgs_per_patient_min": 1,
+        "imgs_per_patient_median": 1.0,
+        "imgs_per_patient_mean": 1.9604795737122558,
+        "imgs_per_patient_max": 16,
+        "patients_with_gt1_image": 1067
+      },
+      "val": {
+        "n_images": 817,
+        "unique_patients": 398,
+        "imgs_per_patient_min": 1,
+        "imgs_per_patient_median": 1.0,
+        "imgs_per_patient_mean": 2.0527638190954773,
+        "imgs_per_patient_max": 30,
+        "patients_with_gt1_image": 183
+      },
+      "test": {
+        "n_images": 624,
+        "unique_patients": 431,
+        "imgs_per_patient_min": 1,
+        "imgs_per_patient_median": 1.0,
+        "imgs_per_patient_mean": 1.4477958236658932,
+        "imgs_per_patient_max": 9,
+        "patients_with_gt1_image": 80
+      }
+    },
+    "medimeta_split_overlap": {
+      "train_val": {
+        "shared_patient_ids": 0,
+        "shared_with_same_class": 0,
+        "shared_with_disjoint_class_collision": 0,
+        "train_images_of_shared_patients": 0,
+        "val_images_of_shared_patients": 0,
+        "val_images_of_same_class_shared_patients": 0
+      },
+      "train_test": {
+        "shared_patient_ids": 0,
+        "shared_with_same_class": 0,
+        "shared_with_disjoint_class_collision": 0,
+        "train_images_of_shared_patients": 0,
+        "test_images_of_shared_patients": 0,
+        "test_images_of_same_class_shared_patients": 0
+      },
+      "val_test": {
+        "shared_patient_ids": 0,
+        "shared_with_same_class": 0,
+        "shared_with_disjoint_class_collision": 0,
+        "val_images_of_shared_patients": 0,
+        "test_images_of_shared_patients": 0,
+        "test_images_of_same_class_shared_patients": 0
+      }
+    },
+    "original_split_overlap": {
+      "train_test": {
+        "shared_patient_ids": 0,
+        "shared_with_same_class": 0,
+        "shared_with_disjoint_class_collision": 0,
+        "train_images_of_shared_patients": 0,
+        "test_images_of_shared_patients": 0,
+        "test_images_of_same_class_shared_patients": 0
+      }
+    },
+    "split_vs_original_split_crosstab": {
+      "test__test": 624,
+      "train__train": 4415,
+      "val__train": 817
+    }
+  },
+  "shortcut_probes": {
+    "chance_uniform_macro_f1": 0.3333333333333333,
+    "eval_split": "val",
+    "border_margin_fraction": 0.1,
+    "border_feature_dim": 363,
+    "global_intensity_feature_dim": 13,
+    "train_100pct": {
+      "dummy_majority": {
+        "macro_f1": 0.23023504273504272,
+        "balanced_accuracy": 0.3333333333333333,
+        "accuracy": 0.5275397796817626,
+        "per_class_f1": {
+          "NORMAL": 0.0,
+          "BACTERIA": 0.6907051282051282,
+          "VIRUS": 0.0
+        }
+      },
+      "dummy_stratified": {
+        "macro_f1": 0.33465310565573697,
+        "balanced_accuracy": 0.3363294710113094,
+        "accuracy": 0.37209302325581395,
+        "per_class_f1": {
+          "NORMAL": 0.25728155339805825,
+          "BACTERIA": 0.4823386114494519,
+          "VIRUS": 0.26433915211970077
+        }
+      },
+      "global_intensity_logreg_default": {
+        "macro_f1": 0.6402569578370104,
+        "balanced_accuracy": 0.6474789693183335,
+        "accuracy": 0.7050183598531212,
+        "per_class_f1": {
+          "NORMAL": 0.7619047619047619,
+          "BACTERIA": 0.7834394904458599,
+          "VIRUS": 0.37542662116040953
+        }
+      },
+      "global_intensity_logreg_balanced": {
+        "macro_f1": 0.6566483971168492,
+        "balanced_accuracy": 0.676186009774399,
+        "accuracy": 0.6744186046511628,
+        "per_class_f1": {
+          "NORMAL": 0.7637231503579952,
+          "BACTERIA": 0.7336683417085427,
+          "VIRUS": 0.47255369928400953
+        }
+      },
+      "border_only_logreg_default": {
+        "macro_f1": 0.678532004389433,
+        "balanced_accuracy": 0.6747973722846606,
+        "accuracy": 0.7197062423500612,
+        "per_class_f1": {
+          "NORMAL": 0.7387862796833773,
+          "BACTERIA": 0.7982261640798226,
+          "VIRUS": 0.4985835694050991
+        }
+      },
+      "border_only_logreg_balanced": {
+        "macro_f1": 0.6641694399611074,
+        "balanced_accuracy": 0.6737538788187947,
+        "accuracy": 0.6817625458996328,
+        "per_class_f1": {
+          "NORMAL": 0.7319587628865979,
+          "BACTERIA": 0.7478474784747847,
+          "VIRUS": 0.5127020785219399
+        }
+      },
+      "metadata_aspect_size_logreg_balanced": {
+        "macro_f1": 0.606597439049506,
+        "balanced_accuracy": 0.6390585521503228,
+        "accuracy": 0.6254589963280294,
+        "per_class_f1": {
+          "NORMAL": 0.702819956616052,
+          "BACTERIA": 0.6842800528401585,
+          "VIRUS": 0.4326923076923077
+        }
+      }
+    },
+    "train_25pct_3seeds": {
+      "dummy_majority": {
+        "macro_f1_mean": 0.23023504273504272,
+        "macro_f1_std": 0.0,
+        "balanced_accuracy_mean": 0.3333333333333333,
+        "balanced_accuracy_std": 0.0,
+        "accuracy_mean": 0.5275397796817626,
+        "accuracy_std": 0.0,
+        "per_class_f1": {
+          "NORMAL": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "BACTERIA": {
+            "mean": 0.6907051282051282,
+            "std": 0.0
+          },
+          "VIRUS": {
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "per_seed": [
+          {
+            "macro_f1": 0.23023504273504272,
+            "balanced_accuracy": 0.3333333333333333,
+            "accuracy": 0.5275397796817626,
+            "per_class_f1": {
+              "NORMAL": 0.0,
+              "BACTERIA": 0.6907051282051282,
+              "VIRUS": 0.0
+            },
+            "seed": 42
+          },
+          {
+            "macro_f1": 0.23023504273504272,
+            "balanced_accuracy": 0.3333333333333333,
+            "accuracy": 0.5275397796817626,
+            "per_class_f1": {
+              "NORMAL": 0.0,
+              "BACTERIA": 0.6907051282051282,
+              "VIRUS": 0.0
+            },
+            "seed": 123
+          },
+          {
+            "macro_f1": 0.23023504273504272,
+            "balanced_accuracy": 0.3333333333333333,
+            "accuracy": 0.5275397796817626,
+            "per_class_f1": {
+              "NORMAL": 0.0,
+              "BACTERIA": 0.6907051282051282,
+              "VIRUS": 0.0
+            },
+            "seed": 2026
+          }
+        ]
+      },
+      "dummy_stratified": {
+        "macro_f1_mean": 0.33465310565573697,
+        "macro_f1_std": 0.0,
+        "balanced_accuracy_mean": 0.3363294710113094,
+        "balanced_accuracy_std": 0.0,
+        "accuracy_mean": 0.37209302325581395,
+        "accuracy_std": 0.0,
+        "per_class_f1": {
+          "NORMAL": {
+            "mean": 0.25728155339805825,
+            "std": 0.0
+          },
+          "BACTERIA": {
+            "mean": 0.4823386114494519,
+            "std": 0.0
+          },
+          "VIRUS": {
+            "mean": 0.26433915211970077,
+            "std": 0.0
+          }
+        },
+        "per_seed": [
+          {
+            "macro_f1": 0.33465310565573697,
+            "balanced_accuracy": 0.3363294710113094,
+            "accuracy": 0.37209302325581395,
+            "per_class_f1": {
+              "NORMAL": 0.25728155339805825,
+              "BACTERIA": 0.4823386114494519,
+              "VIRUS": 0.26433915211970077
+            },
+            "seed": 42
+          },
+          {
+            "macro_f1": 0.33465310565573697,
+            "balanced_accuracy": 0.3363294710113094,
+            "accuracy": 0.37209302325581395,
+            "per_class_f1": {
+              "NORMAL": 0.25728155339805825,
+              "BACTERIA": 0.4823386114494519,
+              "VIRUS": 0.26433915211970077
+            },
+            "seed": 123
+          },
+          {
+            "macro_f1": 0.33465310565573697,
+            "balanced_accuracy": 0.3363294710113094,
+            "accuracy": 0.37209302325581395,
+            "per_class_f1": {
+              "NORMAL": 0.25728155339805825,
+              "BACTERIA": 0.4823386114494519,
+              "VIRUS": 0.26433915211970077
+            },
+            "seed": 2026
+          }
+        ]
+      },
+      "global_intensity_logreg_default": {
+        "macro_f1_mean": 0.6403444669708785,
+        "macro_f1_std": 0.012537480424031933,
+        "balanced_accuracy_mean": 0.6481627196030448,
+        "balanced_accuracy_std": 0.008473757014451766,
+        "accuracy_mean": 0.7037943696450428,
+        "accuracy_std": 0.0059963029199098855,
+        "per_class_f1": {
+          "NORMAL": {
+            "mean": 0.7528997142973389,
+            "std": 0.003387375125148955
+          },
+          "BACTERIA": {
+            "mean": 0.7841980370494094,
+            "std": 0.005013975956918175
+          },
+          "VIRUS": {
+            "mean": 0.38393564956588694,
+            "std": 0.03272670887677502
+          }
+        },
+        "per_seed": [
+          {
+            "macro_f1": 0.6418546597351508,
+            "balanced_accuracy": 0.648346691146711,
+            "accuracy": 0.7037943696450428,
+            "per_class_f1": {
+              "NORMAL": 0.7481296758104738,
+              "BACTERIA": 0.7854077253218884,
+              "VIRUS": 0.3920265780730897
+            },
+            "seed": 42
+          },
+          {
+            "macro_f1": 0.6548887859839635,
+            "balanced_accuracy": 0.658447701247721,
+            "accuracy": 0.7111383108935129,
+            "per_class_f1": {
+              "NORMAL": 0.7556675062972292,
+              "BACTERIA": 0.7896440129449838,
+              "VIRUS": 0.41935483870967744
+            },
+            "seed": 123
+          },
+          {
+            "macro_f1": 0.6242899551935212,
+            "balanced_accuracy": 0.6376937664147023,
+            "accuracy": 0.6964504283965728,
+            "per_class_f1": {
+              "NORMAL": 0.7549019607843137,
+              "BACTERIA": 0.777542372881356,
+              "VIRUS": 0.3404255319148936
+            },
+            "seed": 2026
+          }
+        ]
+      },
+      "global_intensity_logreg_balanced": {
+        "macro_f1_mean": 0.650222762297003,
+        "macro_f1_std": 0.011166459501140235,
+        "balanced_accuracy_mean": 0.6686944258976971,
+        "balanced_accuracy_std": 0.007588785628570168,
+        "accuracy_mean": 0.6703386372909016,
+        "accuracy_std": 0.014355456618326537,
+        "per_class_f1": {
+          "NORMAL": {
+            "mean": 0.7599259262394856,
+            "std": 0.003664108598546814
+          },
+          "BACTERIA": {
+            "mean": 0.7306740328806206,
+            "std": 0.01923007941748852
+          },
+          "VIRUS": {
+            "mean": 0.4600683277709028,
+            "std": 0.01858957890069875
+          }
+        },
+        "per_seed": [
+          {
+            "macro_f1": 0.6647766165037137,
+            "balanced_accuracy": 0.6786011037627763,
+            "accuracy": 0.6903304773561811,
+            "per_class_f1": {
+              "NORMAL": 0.7554479418886199,
+              "BACTERIA": 0.7578692493946732,
+              "VIRUS": 0.4810126582278481
+            },
+            "seed": 42
+          },
+          {
+            "macro_f1": 0.6482537276646069,
+            "balanced_accuracy": 0.667315692010859,
+            "accuracy": 0.6634026927784578,
+            "per_class_f1": {
+              "NORMAL": 0.7644230769230769,
+              "BACTERIA": 0.7169811320754716,
+              "VIRUS": 0.46335697399527187
+            },
+            "seed": 123
+          },
+          {
+            "macro_f1": 0.6376379427226885,
+            "balanced_accuracy": 0.6601664819194563,
+            "accuracy": 0.6572827417380661,
+            "per_class_f1": {
+              "NORMAL": 0.7599067599067599,
+              "BACTERIA": 0.7171717171717171,
+              "VIRUS": 0.4358353510895884
+            },
+            "seed": 2026
+          }
+        ]
+      },
+      "border_only_logreg_default": {
+        "macro_f1_mean": 0.6622450262610285,
+        "macro_f1_std": 0.010586765836827923,
+        "balanced_accuracy_mean": 0.6560431480171158,
+        "balanced_accuracy_std": 0.010811374612164202,
+        "accuracy_mean": 0.7021623827009383,
+        "accuracy_std": 0.009068180649079091,
+        "per_class_f1": {
+          "NORMAL": {
+            "mean": 0.7371867599910388,
+            "std": 0.013817866645461849
+          },
+          "BACTERIA": {
+            "mean": 0.7800756195689581,
+            "std": 0.008274749149942062
+          },
+          "VIRUS": {
+            "mean": 0.46947269922308904,
+            "std": 0.018621733731861736
+          }
+        },
+        "per_seed": [
+          {
+            "macro_f1": 0.6472771213691798,
+            "balanced_accuracy": 0.6409578000139288,
+            "accuracy": 0.6903304773561811,
+            "per_class_f1": {
+              "NORMAL": 0.7232876712328767,
+              "BACTERIA": 0.775330396475771,
+              "VIRUS": 0.44321329639889195
+            },
+            "seed": 42
+          },
+          {
+            "macro_f1": 0.6700302820211865,
+            "balanced_accuracy": 0.6657428890607545,
+            "accuracy": 0.7037943696450428,
+            "per_class_f1": {
+              "NORMAL": 0.7560321715817694,
+              "BACTERIA": 0.7731843575418994,
+              "VIRUS": 0.4808743169398907
+            },
+            "seed": 123
+          },
+          {
+            "macro_f1": 0.6694276753927193,
+            "balanced_accuracy": 0.6614287549766643,
+            "accuracy": 0.7123623011015912,
+            "per_class_f1": {
+              "NORMAL": 0.73224043715847,
+              "BACTERIA": 0.7917121046892039,
+              "VIRUS": 0.4843304843304843
+            },
+            "seed": 2026
+          }
+        ]
+      },
+      "border_only_logreg_balanced": {
+        "macro_f1_mean": 0.6589671932433592,
+        "macro_f1_std": 0.006383255760920005,
+        "balanced_accuracy_mean": 0.6657481940676228,
+        "balanced_accuracy_std": 0.005802537739669628,
+        "accuracy_mean": 0.6736026111791106,
+        "accuracy_std": 0.008731511447993723,
+        "per_class_f1": {
+          "NORMAL": {
+            "mean": 0.7422604329322433,
+            "std": 0.011477119548934949
+          },
+          "BACTERIA": {
+            "mean": 0.7342823787435343,
+            "std": 0.014680373488461155
+          },
+          "VIRUS": {
+            "mean": 0.5003587680542999,
+            "std": 0.014551438507699384
+          }
+        },
+        "per_seed": [
+          {
+            "macro_f1": 0.6678957966800625,
+            "balanced_accuracy": 0.673806111667098,
+            "accuracy": 0.6854345165238678,
+            "per_class_f1": {
+              "NORMAL": 0.7306666666666667,
+              "BACTERIA": 0.7536585365853659,
+              "VIRUS": 0.5193621867881549
+            },
+            "seed": 42
+          },
+          {
+            "macro_f1": 0.6533500855280829,
+            "balanced_accuracy": 0.6603751224376193,
+            "accuracy": 0.6646266829865362,
+            "per_class_f1": {
+              "NORMAL": 0.7578947368421053,
+              "BACTERIA": 0.7181372549019608,
+              "VIRUS": 0.4840182648401826
+            },
+            "seed": 123
+          },
+          {
+            "macro_f1": 0.6556556975219322,
+            "balanced_accuracy": 0.6630633480981508,
+            "accuracy": 0.6707466340269278,
+            "per_class_f1": {
+              "NORMAL": 0.7382198952879581,
+              "BACTERIA": 0.7310513447432763,
+              "VIRUS": 0.4976958525345622
+            },
+            "seed": 2026
+          }
+        ]
+      },
+      "metadata_aspect_size_logreg_balanced": {
+        "macro_f1_mean": 0.6019102923257796,
+        "macro_f1_std": 0.008265581877779008,
+        "balanced_accuracy_mean": 0.6299513235839774,
+        "balanced_accuracy_std": 0.002831984471100554,
+        "accuracy_mean": 0.6209710322317421,
+        "accuracy_std": 0.013308450779518644,
+        "per_class_f1": {
+          "NORMAL": {
+            "mean": 0.6989422651219267,
+            "std": 0.0027613075677459325
+          },
+          "BACTERIA": {
+            "mean": 0.68609236280974,
+            "std": 0.02543784095670924
+          },
+          "VIRUS": {
+            "mean": 0.4206962490456722,
+            "std": 0.0025321748430156186
+          }
+        },
+        "per_seed": [
+          {
+            "macro_f1": 0.6129503065027223,
+            "balanced_accuracy": 0.6339289290861587,
+            "accuracy": 0.6389228886168911,
+            "per_class_f1": {
+              "NORMAL": 0.7004608294930875,
+              "BACTERIA": 0.7198986058301647,
+              "VIRUS": 0.41849148418491483
+            },
+            "seed": 42
+          },
+          {
+            "macro_f1": 0.5930633751247442,
+            "balanced_accuracy": 0.6283677305546289,
+            "accuracy": 0.6070991432068543,
+            "per_class_f1": {
+              "NORMAL": 0.7012987012987013,
+              "BACTERIA": 0.6585365853658537,
+              "VIRUS": 0.41935483870967744
+            },
+            "seed": 123
+          },
+          {
+            "macro_f1": 0.5997171953498723,
+            "balanced_accuracy": 0.6275573111111444,
+            "accuracy": 0.616891064871481,
+            "per_class_f1": {
+              "NORMAL": 0.695067264573991,
+              "BACTERIA": 0.6798418972332015,
+              "VIRUS": 0.42424242424242425
+            },
+            "seed": 2026
+          }
+        ]
+      }
+    }
+  },
+  "figures": {
+    "sample_grid_per_class": "reports/figs/sample_grid_per_class.png",
+    "intensity_histograms_by_class": "reports/figs/intensity_histograms_by_class.png",
+    "class_balance_by_split": "reports/figs/class_balance_by_split.png",
+    "original_aspect_ratio_by_class": "reports/figs/original_aspect_ratio_by_class.png",
+    "train_val_near_duplicates": "reports/figs/train_val_near_duplicates.png"
+  }
+}

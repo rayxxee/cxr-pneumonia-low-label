@@ -1,0 +1,36 @@
+# Dataset & local symlinks/junctions (never commit raw images or HDF5)
+data/
+data_medimeta/
+*.hdf5
+*.h5
+*.tiff
+*.tif
+
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model checkpoints & weights (keep out of git)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+checkpoints/
+
+# Secrets & credentials
+.env
+.env.*
+*credentials*
+*secret*
+*token*
+
+# OS junk
+.DS_Store
+Thumbs.db

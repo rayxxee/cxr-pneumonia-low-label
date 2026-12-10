@@ -1,0 +1,68 @@
+{
+  "probed_at": "2026-12-10T13:33:29+05:00",
+  "chosen_tier": "T4",
+  "probe": {
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "cpu_count": 2,
+    "ram_gb": 12.67,
+    "torch_version": "2.14.1+cu130",
+    "torch_cuda_version": "13.0",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 14.56,
+    "bf16_supported": true,
+    "nvidia_smi_csv": "name, memory.total [MiB], driver_version\nTesla T4, 15360 MiB, 580.82.07",
+    "nvidia_smi_full": "Thu Dec 10 08:33:15 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   36C    P0             26W /   70W |     107MiB /  15360MiB |      4%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            1908      C   /usr/bin/python3                        104MiB |\n+-----------------------------------------------------------------------------------------+",
+    "df_content": "Filesystem      Size  Used Avail Use% Mounted on\noverlay         236G   84M  236G   1% /",
+    "colab_bin": "/opt/bin/nvidia-smi"
+  },
+  "attempts": [
+    {
+      "gpu_tier": "A100",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[colab] Creating session 'run-974794'...\n[colab] Backend returned HTTP 503 while allocating A100. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.",
+      "parsed": null
+    },
+    {
+      "gpu_tier": "L4",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "[colab] Creating session 'run-614a3b'...\n[colab] Backend returned HTTP 503 while allocating L4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.",
+      "parsed": null
+    },
+    {
+      "gpu_tier": "T4",
+      "returncode": 0,
+      "stdout": "{\n  \"platform\": \"Linux-6.6.159+-x86_64-with-glibc2.39\",\n  \"python_version\": \"3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]\",\n  \"cpu_count\": 2,\n  \"ram_gb\": 12.67,\n  \"torch_version\": \"2.14.1+cu130\",\n  \"torch_cuda_version\": \"13.0\",\n  \"cuda_available\": true,\n  \"gpu_name\": \"Tesla T4\",\n  \"gpu_vram_gb\": 14.56,\n  \"bf16_supported\": true,\n  \"nvidia_smi_csv\": \"name, memory.total [MiB], driver_version\\nTesla T4, 15360 MiB, 580.82.07\",\n  \"nvidia_smi_full\": \"Thu Dec 10 08:33:15 2026       \\n+-----------------------------------------------------------------------------------------+\\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\\n+-----------------------------------------+------------------------+----------------------+\\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\\n|                                         |                        |               MIG M. |\\n|=========================================+========================+======================|\\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\\n| N/A   36C    P0             26W /   70W |     107MiB /  15360MiB |      4%      Default |\\n|                                         |                        |                  N/A |\\n+-----------------------------------------+------------------------+----------------------+\\n\\n+-----------------------------------------------------------------------------------------+\\n| Processes:                                                                              |\\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\\n|        ID   ID                                                               Usage      |\\n|=========================================================================================|\\n|    0   N/A  N/A            1908      C   /usr/bin/python3                        104MiB |\\n+-----------------------------------------------------------------------------------------+\",\n  \"df_content\": \"Filesystem      Size  Used Avail Use% Mounted on\\noverlay         236G   84M  236G   1% /\",\n  \"colab_bin\": \"/opt/bin/nvidia-smi\"\n}",
+      "stderr": "[colab] Creating session 'run-d63527'...\n[colab] Session READY (run-d63527). Executing /mnt/c/Users/Rayya/Documents/sem 5/ann/Classification with Limited Labeled Data/scripts/colab_gpu_probe.py...\n[colab] Stopping session 'run-d63527'...\n[colab] Session terminated.",
+      "parsed": {
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "cpu_count": 2,
+        "ram_gb": 12.67,
+        "torch_version": "2.14.1+cu130",
+        "torch_cuda_version": "13.0",
+        "cuda_available": true,
+        "gpu_name": "Tesla T4",
+        "gpu_vram_gb": 14.56,
+        "bf16_supported": true,
+        "nvidia_smi_csv": "name, memory.total [MiB], driver_version\nTesla T4, 15360 MiB, 580.82.07",
+        "nvidia_smi_full": "Thu Dec 10 08:33:15 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   36C    P0             26W /   70W |     107MiB /  15360MiB |      4%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            1908      C   /usr/bin/python3                        104MiB |\n+-----------------------------------------------------------------------------------------+",
+        "df_content": "Filesystem      Size  Used Avail Use% Mounted on\noverlay         236G   84M  236G   1% /",
+        "colab_bin": "/opt/bin/nvidia-smi"
+      }
+    }
+  ],
+  "usage_before": {
+    "returncode": 0,
+    "stdout": "Current balance: 189.46 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n===SESSIONS===\n[colab] No active sessions found on server.",
+    "stderr": ""
+  },
+  "usage_after": {
+    "returncode": 0,
+    "stdout": "Current balance: 189.46 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n===SESSIONS===\n[colab] No active sessions found on server.",
+    "stderr": ""
+  }
+}

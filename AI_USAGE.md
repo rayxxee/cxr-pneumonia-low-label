@@ -1,0 +1,12 @@
+# AI Usage Log (`AI_USAGE.md`)
+
+Tracks AI-assisted generation, verification runs, and human review items per `implementation.md` §1.3.
+
+| Date | Artifact / File | AI Contribution | Verification Status | Human Review Needed |
+|------|-----------------|-----------------|---------------------|---------------------|
+| 2026-12-10 | `.gitignore`, `pyproject.toml` | Scaffolded repo ignore rules (excluding `data/`, `data_medimeta/`, `.venv/`, weights, secrets) and pytest pythonpath config | Verified via `git status` (`data/` untracked) and `pytest` collection | Confirm git remote URL before any push |
+| 2026-12-10 | `p06/__init__.py`, `p06/data.py`, `tests/test_data_subsets.py` | Implemented `MedIMeta` path resolver, in-RAM uint8 loader, deterministic nested stratified subsets, and 6 unit tests | Passed `6/6` tests via `.venv\Scripts\pytest.exe -v` | Review subset rounding behavior (`10%=442`, `25%=1104`, `50%=2208`) |
+| 2026-12-10 | `scripts/colab_gpu_probe.py`, `scripts/run_colab_probe.py`, `results/colab_gpu_probe.json` | Wrote ephemeral Colab GPU probe via WSL `google-colab-cli v0.8.1` (`colab run`) | Executed remotely: `A100`/`L4` returned HTTP 503; `T4` allocated `Tesla T4` (`14.56 GB`); `0` active sessions left | Review `reports/open_questions.md` §1 (ToS/A100 retry and Colab storage auth) |
+| 2026-12-10 | `scripts/env_audit.py`, `reports/env.md` | Scripted OS/hardware/WSL/Colab/package/Gate-0 report generator | Executed cleanly; verified against `results/colab_gpu_probe.json` and `data/info.yaml` | Confirm hardware & CLI summary matches expected setup |
+| 2026-12-10 | `scripts/audit.py`, `results/data_audit.json`, `reports/data_audit.md`, `reports/figs/*.png` | Implemented full §7 audit (counts, $\chi^2$, pixel stats, Kruskal-Wallis, SHA-256 & pHash/dHash leakage, `patient_id` audit, global/border/metadata shortcut probes, 5 figures) | Executed cleanly (`exit=0`); visually inspected 5 train/val figures; never touched `test` images or fit/eval probes on `test` | Review `reports/data_audit.md` (Gate 1) and approve/reject proposed §7 ablations |
+| 2026-12-10 | `implementation.md`, `reports/phase_0_findings.md`, `reports/phase_1_findings.md`, `reports/open_questions.md`, `README.md` | Updated §3/§4/§6/§7/§14/§15 from measured artifacts; authored findings, open questions, and README | Cross-checked all reported metrics against `results/data_audit.json`, `results/colab_gpu_probe.json`, and `reports/env.md` | Answer items in `reports/open_questions.md` before Phase 2/3 long runs |
