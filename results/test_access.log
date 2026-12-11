@@ -1,0 +1,87 @@
+2026-12-11T22:34:35+05:00	domain=domain_a	exp=X1_rad_dino	seed=42	cfg_hash=9a9dce947cba	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:34:49+05:00	domain=domain_a	exp=X1_rad_dino	seed=123	cfg_hash=9a9dce947cba	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:35:04+05:00	domain=domain_a	exp=X1_rad_dino	seed=2026	cfg_hash=9a9dce947cba	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:35:18+05:00	domain=domain_a	exp=X1_rad_dino_trim	seed=42	cfg_hash=83d03ae08c1a	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:35:31+05:00	domain=domain_a	exp=X1_rad_dino_trim	seed=123	cfg_hash=83d03ae08c1a	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:35:46+05:00	domain=domain_a	exp=X1_rad_dino_trim	seed=2026	cfg_hash=83d03ae08c1a	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:36:01+05:00	domain=domain_a	exp=X1_rad_dino_norm	seed=42	cfg_hash=64565d3e1385	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:36:17+05:00	domain=domain_a	exp=X1_rad_dino_norm	seed=123	cfg_hash=64565d3e1385	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:36:34+05:00	domain=domain_a	exp=X1_rad_dino_norm	seed=2026	cfg_hash=64565d3e1385	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:36:58+05:00	domain=domain_a	exp=X1_dinov2	seed=42	cfg_hash=4ca2de098046	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:37:26+05:00	domain=domain_a	exp=X1_dinov2	seed=123	cfg_hash=4ca2de098046	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:37:51+05:00	domain=domain_a	exp=X1_dinov2	seed=2026	cfg_hash=4ca2de098046	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:38:29+05:00	domain=domain_a	exp=X1_biomedclip	seed=42	cfg_hash=76ef175fff13	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:39:02+05:00	domain=domain_a	exp=X1_biomedclip	seed=123	cfg_hash=76ef175fff13	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:39:35+05:00	domain=domain_a	exp=X1_biomedclip	seed=2026	cfg_hash=76ef175fff13	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:40:03+05:00	domain=domain_a	exp=X1_densenet121	seed=42	cfg_hash=a019277421d1	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:40:31+05:00	domain=domain_a	exp=X1_densenet121	seed=123	cfg_hash=a019277421d1	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:40:58+05:00	domain=domain_a	exp=X1_densenet121	seed=2026	cfg_hash=a019277421d1	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:41:09+05:00	domain=domain_a	exp=E10_x1_10	seed=42	cfg_hash=d4e5d2a4e5e3	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:41:20+05:00	domain=domain_a	exp=E10_x1_10	seed=123	cfg_hash=d4e5d2a4e5e3	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:41:31+05:00	domain=domain_a	exp=E10_x1_10	seed=2026	cfg_hash=d4e5d2a4e5e3	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:41:52+05:00	domain=domain_a	exp=E10_x1_50	seed=42	cfg_hash=c483aae768cd	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:42:12+05:00	domain=domain_a	exp=E10_x1_50	seed=123	cfg_hash=c483aae768cd	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:42:32+05:00	domain=domain_a	exp=E10_x1_50	seed=2026	cfg_hash=c483aae768cd	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:43:01+05:00	domain=domain_a	exp=E10_x1_100	seed=42	cfg_hash=9dd3c200e9f6	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:43:31+05:00	domain=domain_a	exp=E10_x1_100	seed=123	cfg_hash=9dd3c200e9f6	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:44:03+05:00	domain=domain_a	exp=E10_x1_100	seed=2026	cfg_hash=9dd3c200e9f6	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:44:14+05:00	domain=domain_b	exp=X2_rad_dino	seed=42	cfg_hash=80194e3357ad	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:44:25+05:00	domain=domain_b	exp=X2_rad_dino	seed=123	cfg_hash=80194e3357ad	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:44:36+05:00	domain=domain_b	exp=X2_rad_dino	seed=2026	cfg_hash=80194e3357ad	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:44:49+05:00	domain=domain_b	exp=X2_rad_dino_trim	seed=42	cfg_hash=86d1c46319d2	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:45:00+05:00	domain=domain_b	exp=X2_rad_dino_trim	seed=123	cfg_hash=86d1c46319d2	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:45:14+05:00	domain=domain_b	exp=X2_rad_dino_trim	seed=2026	cfg_hash=86d1c46319d2	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:45:24+05:00	domain=domain_b	exp=X2_biomedclip	seed=42	cfg_hash=e91fc993e473	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:45:35+05:00	domain=domain_b	exp=X2_biomedclip	seed=123	cfg_hash=e91fc993e473	git=495d266	force=False	reason=final evaluation
+2026-12-11T22:45:46+05:00	domain=domain_b	exp=X2_biomedclip	seed=2026	cfg_hash=e91fc993e473	git=495d266	force=False	reason=final evaluation
+2026-12-11T17:51:32+00:00	domain=domain_a	exp=E0	seed=42	cfg_hash=b6d89162f0f1	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:51:36+00:00	domain=domain_a	exp=E0	seed=123	cfg_hash=b6d89162f0f1	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:51:41+00:00	domain=domain_a	exp=E0	seed=2026	cfg_hash=b6d89162f0f1	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:51:45+00:00	domain=domain_a	exp=E1	seed=42	cfg_hash=0fc034261e5a	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:51:49+00:00	domain=domain_a	exp=E1	seed=123	cfg_hash=0fc034261e5a	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:51:55+00:00	domain=domain_a	exp=E1	seed=2026	cfg_hash=0fc034261e5a	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:51:59+00:00	domain=domain_a	exp=E2	seed=42	cfg_hash=12c0c6463c71	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:03+00:00	domain=domain_a	exp=E2	seed=123	cfg_hash=ec292a122b48	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:08+00:00	domain=domain_a	exp=E2	seed=2026	cfg_hash=ec292a122b48	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:12+00:00	domain=domain_a	exp=E3	seed=42	cfg_hash=3559637adf23	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:16+00:00	domain=domain_a	exp=E3	seed=123	cfg_hash=0d25da15d6b5	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:21+00:00	domain=domain_a	exp=E3	seed=2026	cfg_hash=0d25da15d6b5	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:25+00:00	domain=domain_a	exp=E4	seed=42	cfg_hash=0efb6b7b4c24	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:29+00:00	domain=domain_a	exp=E4	seed=123	cfg_hash=0efb6b7b4c24	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:34+00:00	domain=domain_a	exp=E4	seed=2026	cfg_hash=0efb6b7b4c24	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:40+00:00	domain=domain_a	exp=E5	seed=42	cfg_hash=e35ac79fdeb5	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:47+00:00	domain=domain_a	exp=E5	seed=123	cfg_hash=e35ac79fdeb5	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:53+00:00	domain=domain_a	exp=E5	seed=2026	cfg_hash=e35ac79fdeb5	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:52:59+00:00	domain=domain_a	exp=E6	seed=42	cfg_hash=e827151d6292	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:04+00:00	domain=domain_a	exp=E6	seed=123	cfg_hash=e827151d6292	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:10+00:00	domain=domain_a	exp=E6	seed=2026	cfg_hash=e827151d6292	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:16+00:00	domain=domain_a	exp=E7	seed=42	cfg_hash=d69226ae071a	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:22+00:00	domain=domain_a	exp=E7	seed=123	cfg_hash=d69226ae071a	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:28+00:00	domain=domain_a	exp=E7	seed=2026	cfg_hash=d69226ae071a	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:38+00:00	domain=domain_a	exp=A4_lora_raddino	seed=42	cfg_hash=4177b7d99d4d	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:46+00:00	domain=domain_a	exp=A4_lora_raddino	seed=123	cfg_hash=4177b7d99d4d	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:55+00:00	domain=domain_a	exp=A4_lora_raddino	seed=2026	cfg_hash=4177b7d99d4d	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:53:59+00:00	domain=domain_a	exp=E10_base_10	seed=42	cfg_hash=772913921616	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:04+00:00	domain=domain_a	exp=E10_base_10	seed=123	cfg_hash=772913921616	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:08+00:00	domain=domain_a	exp=E10_base_10	seed=2026	cfg_hash=772913921616	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:12+00:00	domain=domain_a	exp=E10_base_50	seed=42	cfg_hash=38bf4815fc50	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:17+00:00	domain=domain_a	exp=E10_base_50	seed=123	cfg_hash=38bf4815fc50	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:21+00:00	domain=domain_a	exp=E10_base_50	seed=2026	cfg_hash=38bf4815fc50	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:26+00:00	domain=domain_a	exp=E10_e7_10	seed=42	cfg_hash=4de8d47d473c	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:33+00:00	domain=domain_a	exp=E10_e7_10	seed=123	cfg_hash=4de8d47d473c	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:39+00:00	domain=domain_a	exp=E10_e7_10	seed=2026	cfg_hash=4de8d47d473c	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:45+00:00	domain=domain_a	exp=E10_e7_50	seed=42	cfg_hash=c5d8d1cd06a9	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:51+00:00	domain=domain_a	exp=E10_e7_50	seed=123	cfg_hash=c5d8d1cd06a9	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:54:58+00:00	domain=domain_a	exp=E10_e7_50	seed=2026	cfg_hash=c5d8d1cd06a9	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:04+00:00	domain=domain_a	exp=E10_e7_100	seed=42	cfg_hash=30f3c155bfa7	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:10+00:00	domain=domain_a	exp=E10_e7_100	seed=123	cfg_hash=30f3c155bfa7	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:16+00:00	domain=domain_a	exp=E10_e7_100	seed=2026	cfg_hash=30f3c155bfa7	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:23+00:00	domain=domain_b	exp=E8_pl	seed=42	cfg_hash=3d9f38007cb8	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:28+00:00	domain=domain_b	exp=E8_pl	seed=123	cfg_hash=3d9f38007cb8	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:35+00:00	domain=domain_b	exp=E8_pl	seed=2026	cfg_hash=3d9f38007cb8	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:41+00:00	domain=domain_b	exp=E8_fm	seed=42	cfg_hash=7611df4d4267	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:47+00:00	domain=domain_b	exp=E8_fm	seed=123	cfg_hash=7611df4d4267	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:53+00:00	domain=domain_b	exp=E8_fm	seed=2026	cfg_hash=7611df4d4267	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:55:59+00:00	domain=domain_b	exp=X3_freematch_da	seed=42	cfg_hash=a5bbbeded49f	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:56:05+00:00	domain=domain_b	exp=X3_freematch_da	seed=123	cfg_hash=a5bbbeded49f	git=unknown	force=False	reason=final evaluation from best val checkpoint
+2026-12-11T17:56:11+00:00	domain=domain_b	exp=X3_freematch_da	seed=2026	cfg_hash=a5bbbeded49f	git=unknown	force=False	reason=final evaluation from best val checkpoint

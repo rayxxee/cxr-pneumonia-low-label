@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from medimeta import MedIMeta
+from torch.utils.data import Dataset, WeightedRandomSampler
 from torchvision.transforms import v2
 
 DATASET_ID = "pneumonia"
@@ -191,3 +193,197 @@ def get_labeled_unlabeled_split(
     mask[labeled_idx] = False
     unlabeled_idx = np.flatnonzero(mask).astype(np.int64)
     return labeled_idx, unlabeled_idx
+
+
+def _trim_single_letterbox(img_2d: torch.Tensor, threshold: int = 3) -> torch.Tensor:
+    """Trim outer black letterbox rows/columns and resize back to original HxW."""
+    h, w = img_2d.shape
+    row_active = img_2d.amax(dim=1) > threshold
+    col_active = img_2d.amax(dim=0) > threshold
+    if not row_active.any() or not col_active.any():
+        return img_2d
+
+    r_idx = torch.nonzero(row_active, as_tuple=False).squeeze(1)
+    c_idx = torch.nonzero(col_active, as_tuple=False).squeeze(1)
+    r0, r1 = int(r_idx[0].item()), int(r_idx[-1].item()) + 1
+    c0, c1 = int(c_idx[0].item()), int(c_idx[-1].item()) + 1
+
+    # Safety guard against pathological tiny boxes
+    if (r1 - r0) * (c1 - c0) < 0.15 * (h * w):
+        return img_2d
+    if r0 == 0 and r1 == h and c0 == 0 and c1 == w:
+        return img_2d
+
+    cropped = img_2d[r0:r1, c0:c1].unsqueeze(0).unsqueeze(0).to(torch.float32)
+    resized = F.interpolate(cropped, size=(h, w), mode="bilinear", align_corners=False)
+    return resized.squeeze(0).squeeze(0).clamp(0, 255).round().to(torch.uint8)
+
+
+def _norm_single_foreground(img_2d: torch.Tensor, bg_thresh: int = 2) -> torch.Tensor:
+    """Normalize non-background pixel intensity per image into [1, 255] uint8."""
+    fg_mask = img_2d > bg_thresh
+    if int(fg_mask.sum().item()) < 16:
+        return img_2d
+    fg = img_2d[fg_mask].to(torch.float32)
+    mean = fg.mean()
+    std = fg.std(unbiased=False).clamp(min=1e-4)
+    z = ((img_2d.to(torch.float32) - mean) / std).clamp(-2.5, 2.5)
+    scaled = ((z + 2.5) / 5.0) * 254.0 + 1.0
+    out = torch.zeros_like(img_2d, dtype=torch.uint8)
+    out[fg_mask] = scaled[fg_mask].clamp(1.0, 255.0).round().to(torch.uint8)
+    return out
+
+
+def preprocess_images(images_u8: torch.Tensor, mode: str = "raw") -> torch.Tensor:
+    """Apply deterministic preprocessing (`raw`, `letterbox_trim`, `intensity_norm`, `trim_and_norm`)."""
+    if mode == "raw":
+        return images_u8
+    if mode not in {"letterbox_trim", "intensity_norm", "trim_and_norm"}:
+        raise ValueError(f"Unknown preprocess mode: {mode!r}")
+
+    out = images_u8.clone()
+    do_trim = mode in {"letterbox_trim", "trim_and_norm"}
+    do_norm = mode in {"intensity_norm", "trim_and_norm"}
+    for i in range(out.shape[0]):
+        img_2d = out[i, 0]
+        if do_trim:
+            img_2d = _trim_single_letterbox(img_2d)
+        if do_norm:
+            img_2d = _norm_single_foreground(img_2d)
+        out[i, 0] = img_2d
+    return out
+
+
+def get_norm_stats(norm_mode: str, in_channels: int) -> Tuple[List[float], List[float]]:
+    if norm_mode == "medimeta":
+        return ([0.5] * in_channels, [0.5] * in_channels)
+    if norm_mode == "imagenet":
+        if in_channels == 1:
+            return ([0.485], [0.229])
+        return ([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+    if norm_mode == "clip":
+        if in_channels == 1:
+            return ([0.48145466], [0.26862954])
+        return ([0.48145466, 0.4578275, 0.40821073], [0.26862954, 0.26130258, 0.26862954])
+    raise ValueError(f"Unknown norm_mode: {norm_mode!r}")
+
+
+def build_transforms(
+    aug_policy: str = "none",
+    in_channels: int = 1,
+    norm_mode: str = "medimeta",
+    image_size: int = 224,
+) -> v2.Compose:
+    """Build CXR-safe transform pipeline operating on uint8 [1, H, W] tensors.
+
+    Never uses vertical flips or aggressive crops that discard lung fields.
+    """
+    ops: List[Callable] = []
+    if aug_policy == "none":
+        pass
+    elif aug_policy == "light":
+        ops.extend(
+            [
+                v2.RandomHorizontalFlip(p=0.5),
+                v2.RandomAffine(
+                    degrees=10.0,
+                    translate=(0.05, 0.05),
+                    scale=(0.95, 1.05),
+                    fill=0,
+                ),
+                v2.ColorJitter(brightness=0.10, contrast=0.10),
+            ]
+        )
+    elif aug_policy == "strong":
+        ops.extend(
+            [
+                v2.RandomHorizontalFlip(p=0.5),
+                v2.RandomAffine(
+                    degrees=15.0,
+                    translate=(0.08, 0.08),
+                    scale=(0.90, 1.10),
+                    fill=0,
+                ),
+                v2.ColorJitter(brightness=0.25, contrast=0.25),
+                v2.RandomApply([v2.GaussianBlur(kernel_size=3, sigma=(0.1, 1.2))], p=0.25),
+            ]
+        )
+    else:
+        raise ValueError(f"Unknown aug_policy: {aug_policy!r}")
+
+    if image_size != 224:
+        ops.append(v2.Resize((image_size, image_size), antialias=True))
+
+    if in_channels == 3:
+        ops.append(v2.Lambda(lambda x: x.expand(3, -1, -1)))
+    elif in_channels != 1:
+        raise ValueError(f"Unsupported in_channels={in_channels}")
+
+    ops.append(v2.ToDtype(torch.float32, scale=True))
+    if aug_policy == "strong":
+        ops.append(v2.RandomErasing(p=0.20, scale=(0.02, 0.08), value=0.0))
+
+    mean, std = get_norm_stats(norm_mode, in_channels)
+    ops.append(v2.Normalize(mean=mean, std=std))
+    return v2.Compose(ops)
+
+
+class PneumoniaTensorDataset(Dataset):
+    """In-RAM tensor dataset wrapping a split or indexed subset."""
+
+    def __init__(
+        self,
+        images_u8: torch.Tensor,
+        labels: np.ndarray,
+        transform: Optional[Callable] = None,
+        indices: Optional[np.ndarray] = None,
+    ) -> None:
+        if indices is not None:
+            idx_t = torch.as_tensor(indices, dtype=torch.long)
+            self.images = images_u8[idx_t]
+            self.labels = torch.as_tensor(np.asarray(labels)[indices], dtype=torch.long)
+        else:
+            self.images = images_u8
+            self.labels = torch.as_tensor(labels, dtype=torch.long)
+        self.transform = transform
+
+    def __len__(self) -> int:
+        return int(self.labels.shape[0])
+
+    def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor]:
+        img = self.images[idx]
+        if self.transform is not None:
+            img = self.transform(img)
+        return img, self.labels[idx]
+
+
+class WeakStrongUnlabeledDataset(Dataset):
+    """Unlabeled-only dataset returning `(weak_view, strong_view)`. Never accepts labels."""
+
+    def __init__(
+        self,
+        images_u8: torch.Tensor,
+        indices: np.ndarray,
+        weak_transform: Callable,
+        strong_transform: Callable,
+    ) -> None:
+        idx_t = torch.as_tensor(indices, dtype=torch.long)
+        self.images = images_u8[idx_t]
+        self.weak_transform = weak_transform
+        self.strong_transform = strong_transform
+
+    def __len__(self) -> int:
+        return int(self.images.shape[0])
+
+    def __getitem__(self, idx: int) -> Tuple[torch.Tensor, torch.Tensor]:
+        img = self.images[idx]
+        return self.weak_transform(img), self.strong_transform(img)
+
+
+def make_stratified_sampler(labels_subset: np.ndarray) -> WeightedRandomSampler:
+    """Create class-balanced WeightedRandomSampler for labeled training batches."""
+    y = np.asarray(labels_subset, dtype=np.int64)
+    counts = np.bincount(y, minlength=int(y.max()) + 1).astype(np.float64)
+    class_weights = np.where(counts > 0, 1.0 / counts, 0.0)
+    sample_weights = torch.as_tensor(class_weights[y], dtype=torch.double)
+    return WeightedRandomSampler(weights=sample_weights, num_samples=len(y), replacement=True)

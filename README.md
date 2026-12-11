@@ -1,52 +1,75 @@
 # CS320 P06: 3-Class Pediatric Pneumonia Classification with 25% Training Labels (MedIMeta)
 
-Label-efficient 3-class chest X-ray classification (`NORMAL`, `BACTERIA`, `VIRUS`) on MedIMeta `pneumonia` (`disease class`) using stratified 25% subsets of the training split (`seeds 42, 123, 2026`).
+Label-efficient 3-class chest X-ray classification (`NORMAL`, `BACTERIA`, `VIRUS`) on MedIMeta `pneumonia` (`task_name="disease class"`) using stratified 25% training subsets (`1,104` labeled images, seeds `42, 123, 2026`). Strictly separates **Domain A (25% Labeled Only)** and **Domain B (Separate 75% Unlabeled Pool Track)** with validation-only selection (`macro_f1`) and a single-read `--final` test-access guard.
+
+---
+
+## Key Observed Results (Mean ± Std Across 3 Seeds)
+
+- **Domain A (25% Labeled Only, `reports/tables_domain_a.md`):**
+  - `E1` Baseline 93K CNN (25%): `0.5878 ± 0.0186` test Macro-F1 (`VIRUS F1=0.3339`)
+  - `E0` Baseline 93K CNN (100% ref): `0.6912 ± 0.0205` test Macro-F1
+  - `E7` Supervised `ConvNeXt-Tiny` (`light` aug + `weighted_ls`): `0.8311 ± 0.0328` test Macro-F1 (`Cal ECE=0.0412`)
+  - `A4_lora_raddino` (`RAD-DINO` + LoRA `r=8`, `0.30M` trainable): `0.8913 ± 0.0051` test Macro-F1 (`AUROC=0.9743`)
+  - `X1_rad_dino_trim` (best `X1` on val: `0.8060`, `letterbox_trim` + Logistic probe): `0.8916 ± 0.0083` test Macro-F1 (`AUROC=0.9746`; `+0.3019` over `E1`, `p=0.0000`)
+- **Domain B (Separate 75% Unlabeled Track, `reports/tables_domain_b.md`):**
+  - `E8_fm` (FixMatch EMA on `E7`): `0.8611 ± 0.0178` test Macro-F1 (`Cal ECE=0.0398`, `pseudo_acc=0.928–0.970`)
+  - `X3_freematch_da` (FreeMatch + Distribution Alignment): `0.8503 ± 0.0215` test Macro-F1
+  - `X2_rad_dino` (Self-training on `RAD-DINO`): `0.8983 ± 0.0018` test Macro-F1 (`p=0.2600` vs `X1_rad_dino`)
+- **Grad-CAM Border-Mass Reduction (`results/gradcam_border_mass.json`):** Outer-10% frame attribution dropped from `0.4798` (`E1`, `0.5639` on errors) to `0.2774` (`E7`).
+
+---
 
 ## Environment Setup (Windows Local + WSL Colab CLI)
 
-- **Local Python (`.venv`):** Python `3.12.10` with pinned dependencies in `requirements.txt` (`medimeta==0.0.6`, `torch==2.15.0`, `torchvision==0.29.2`, `scikit-learn==1.9.1`, etc.).
-- **Dataset path adapter:** Raw MedIMeta files sit in `data/` (unmodified, git-ignored). A non-destructive NTFS junction `data_medimeta/pneumonia -> data` allows `MedIMeta(data_path="data_medimeta", ...)` to load cleanly. Recreate on Windows if needed:
+- **Local Python (`.venv`):** Python `3.12.10` with pinned dependencies in `requirements.txt` (`medimeta==0.0.6`, `torch==2.15.0`, `torchvision==0.29.2`, `scikit-learn==1.9.1`).
+- **Dataset junction:** Original MedIMeta files live untouched in `data/` (git-ignored). `data_medimeta/pneumonia -> data` allows `MedIMeta(data_path="data_medimeta", ...)` to load cleanly:
   ```powershell
   New-Item -ItemType Directory -Path data_medimeta -Force | Out-Null
   New-Item -ItemType Junction -Path data_medimeta\pneumonia -Target (Resolve-Path data).Path
   ```
-- **Colab GPU access (`google-colab-cli v0.8.1` in WSL Ubuntu):**
-  ```powershell
-  # Check Colab quota and active sessions from Windows via WSL stdin
-  @'
-  export PATH="$HOME/.local/bin:$PATH"
-  colab usage
-  colab sessions
-  '@ | wsl -d Ubuntu -- bash
+- **Checkpoints & Caches:** Trained `.pt` weights (`checkpoints/`) and extracted `.npz` embeddings (`cache/embeddings/`) are stored locally outside git via `.gitignore`.
 
-  # Run an ephemeral GPU script (auto-stops VM on exit; tested with --gpu T4 -> Tesla T4 14.56 GB)
-  @'
-  export PATH="$HOME/.local/bin:$PATH"
-  colab run --gpu T4 --timeout 180 "/mnt/c/Users/Rayya/Documents/sem 5/ann/Classification with Limited Labeled Data/scripts/colab_gpu_probe.py"
-  '@ | wsl -d Ubuntu -- bash
-  ```
+---
 
-## Tested Local Commands
+## Verified Local & Colab Commands
 
 ```powershell
-# Run unit tests (data loading, Gate 0 splits, stratified nested subsets)
+# 1. Run full unit & no-leakage test suite (20 tests)
 .\.venv\Scripts\pytest.exe -v
 
-# Regenerate environment & Gate 0 report -> reports/env.md
+# 2. Environment audit & Phase 1 dataset study
 .\.venv\Scripts\python.exe scripts/env_audit.py
-
-# Run full Phase 1 dataset audit -> results/data_audit.json, reports/data_audit.md, reports/figs/*.png
 .\.venv\Scripts\python.exe scripts/audit.py
 
-# Probe remote Colab GPU -> results/colab_gpu_probe.json
-.\.venv\Scripts\python.exe scripts/run_colab_probe.py
+# 3. Run remote Colab GPU training stages (A100 -> L4 -> G4 -> T4 via WSL colab CLI)
+.\.venv\Scripts\python.exe -u scripts/run_phase3.py --stage a --keep
+.\.venv\Scripts\python.exe -u scripts/run_phase3.py --stage b1 --keep
+.\.venv\Scripts\python.exe -u scripts/run_phase3.py --stage b2 --keep
+.\.venv\Scripts\python.exe -u scripts/run_phase3.py --stage c --keep
+.\.venv\Scripts\python.exe -u scripts/run_phase3.py --stage final
+
+# 4. Run any single experiment locally or via p06.run CLI
+.\.venv\Scripts\python.exe -m p06.run --exp E1 --seed 42 --config configs/E1.yaml
+
+# 5. Regenerate Phase 4 tables & figures directly from saved JSONs
+.\.venv\Scripts\python.exe -u scripts/make_report_tables.py
+.\.venv\Scripts\python.exe -u scripts/make_figures.py
+
+# 6. Demo smoke test (saves demo/smoke_overlay.png) or launch Gradio UI
+.\.venv\Scripts\python.exe -u demo/app.py --smoke
+.\.venv\Scripts\python.exe -u demo/app.py --tag E7 --seed 42
 ```
 
-## Key Project Documents
+---
 
-- [implementation.md](implementation.md) — Living project plan, rules, and changelog
-- [reports/env.md](reports/env.md) — Measured local/WSL/Colab hardware, package versions, and Gate 0 check
-- [reports/data_audit.md](reports/data_audit.md) — Script-generated Phase 1 dataset study
-- [reports/phase_0_findings.md](reports/phase_0_findings.md) & [reports/phase_1_findings.md](reports/phase_1_findings.md) — Phase findings reports
-- [reports/open_questions.md](reports/open_questions.md) — Blockers and scope decisions awaiting confirmation
-- [AI_USAGE.md](AI_USAGE.md) — Log of AI-generated code and verification status
+## Repository Map
+
+- `p06/` — Core package: `data.py`, `models.py`, `metrics.py`, `train.py`, `features.py`, `semisup.py`, `analysis.py`, `run.py`
+- `configs/` — YAML experiment configs for `E0`–`E8`, `X1`–`X3`, `A1`–`A4`, `E10`
+- `scripts/` — `env_audit.py`, `audit.py`, `fetch_literature.py`, `colab_manager.py`, `run_phase2.py`, `extract_all_embeddings.py`, `run_phase3.py`, `eval_final_checkpoints.py`, `make_report_tables.py`, `make_figures.py`
+- `tests/` — 20 pytest unit/sanity/no-leak/demo tests
+- `demo/app.py` — Grad-CAM + calibrated inference demo (course project demo only; not a medical device)
+- `results/` — Script outputs (`domain_a/`, `domain_b/`, `final/`, `summary_tables.json`, `gradcam_border_mass.json`, `run_log.md`, `tuning_log.md`, `test_access.log`)
+- `reports/` — `env.md`, `data_audit.md`, `literature_notes.md`, `phase_0_findings.md`–`phase_4_error_analysis.md`, `final_report_support.md`, `open_questions.md`, `tables_*.md`, `figs/*.png`
+- `implementation.md` & `AI_USAGE.md` — Project rules, changelog, and AI provenance log

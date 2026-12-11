@@ -246,16 +246,16 @@ A small notebook or Gradio/Streamlit app that loads the final model, takes a che
 
 ## 14. Deliverables checklist
 
-- [ ] Clean code, configs, README with exact commands that were tested (local and Colab)
+- [x] Clean code, configs, README with exact commands that were tested (local and Colab)
 - [x] `reports/data_audit.md` (script-generated numbers)
-- [ ] Results JSON for every run, `run_log.md` including failures, `tuning_log.md`, `test_access.log`
-- [ ] Generated tables and figures; no hand-typed metrics anywhere
-- [ ] Error analysis outputs (confusion matrices, galleries, Grad-CAM, learning curves)
-- [ ] Trained model checkpoints (kept out of git; location documented)
-- [ ] Demo
-- [ ] `AI_USAGE.md`
-- [ ] `reports/open_questions.md` cleared or answered by the user
-- [ ] Final report support material: a section-by-section list of which artifact supports which claim
+- [x] Results JSON for every run, `run_log.md` including failures, `tuning_log.md`, `test_access.log`
+- [x] Generated tables and figures; no hand-typed metrics anywhere
+- [x] Error analysis outputs (confusion matrices, galleries, Grad-CAM, learning curves)
+- [x] Trained model checkpoints (kept out of git; location documented)
+- [x] Demo
+- [x] `AI_USAGE.md`
+- [x] `reports/open_questions.md` cleared or answered by the user
+- [x] Final report support material: a section-by-section list of which artifact supports which claim
 
 ## 15. Changelog (the agent appends here; each entry has a date, a change, and the evidence path)
 
@@ -265,3 +265,6 @@ A small notebook or Gradio/Streamlit app that loads the final model, takes a che
 | 2026-12-10 | Updated §3 with verified local Windows CPU specs, WSL Ubuntu `google-colab-cli v0.8.1` capabilities (`colab drivemount` interactive-only), and remote Colab GPU probe (`Tesla T4` 14.56 GB succeeded; `A100`/`L4` returned HTTP 503). | `reports/env.md`, `results/colab_gpu_probe.json` |
 | 2026-12-10 | Resolved §4 unknowns for `medimeta==0.0.6` (`dataset_id='pneumonia'`, `task_name='disease class'`, `ds.classes` dict `{0:'NORMAL', 1:'BACTERIA', 2:'VIRUS'}`, `ds.hdf5_images`, `annotations.csv` `patient_id`) and marked §6 Phase 0 / Gate 0 passed via `data_medimeta/pneumonia` junction. | `reports/env.md`, `tests/test_data_subsets.py` |
 | 2026-12-10 | Applied §7 Phase 1 decision rules: enforced `macro_f1` validation selection under `val`-vs-`test` shift, flagged letterbox/border shortcut (`0.6785` border-only macro-F1) for mandatory Grad-CAM border-mass audit and proposed border-mask/normalization/dedup ablations in `reports/open_questions.md`. | `reports/data_audit.md`, `results/data_audit.json`, `reports/phase_1_findings.md` |
+| 2026-12-11 | Verified peer-reviewed & preprint literature (`arXiv`/`CrossRef`/`OpenAlex`); built modular `p06/` package + 19 unit tests; benchmarked Phase 2 (`L4`: `E1` `1.166 s/ep`, `E0` `3.105 s/ep`). Evaluated Colab `V5E1`/`V6E1` TPUs and retained CUDA GPU fallback (`A100 -> L4 -> G4 -> T4`) due to `torch_xla` static-shape/compile overhead on 18-batch loops. | `reports/literature_notes.md`, `results/literature_raw.json`, `reports/phase_2_findings.md`, `p06/` |
+| 2026-12-11 | Completed Domain A (25% supervised: `E0`–`E7`, `X1_*`, `A1`–`A4`, `E10_*`) and separate Domain B (75% unlabeled: `X2_*`, `E8_pl`, `E8_fm`, `X3_freematch_da`) across seeds `42, 123, 2026`; dropped `E9` SimCLR stretch per §9.3; ran one-time `--final` test evaluation (`87` unique `test_access.log` entries). | `results/run_log.md`, `results/tuning_log.md`, `results/test_access.log`, `reports/phase_3_findings.md` |
+| 2026-12-11 | Generated all Phase 4 tables, Grad-CAM border-mass audit, 12 figures, verified `demo/app.py --smoke`, passed `20/20` pytest tests, wrote error analysis & report-support docs, closed all Colab sessions (`0` active, `149.50` CU). | `results/summary_tables.json`, `results/gradcam_border_mass.json`, `reports/phase_4_error_analysis.md`, `reports/final_report_support.md`, `demo/app.py` |

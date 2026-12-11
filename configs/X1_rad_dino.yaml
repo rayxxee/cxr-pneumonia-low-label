@@ -1,0 +1,9 @@
+mode: linear_probe
+domain: domain_a
+result_tag: X1_rad_dino
+backbone: rad_dino
+preprocess: raw
+label_fraction: 0.25
+c_grid: [0.01, 0.1, 1.0, 10.0, 50.0]
+class_weight_grid: [null, balanced]
+l2_norm_grid: [true, false]

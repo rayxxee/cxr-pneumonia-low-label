@@ -1,0 +1,239 @@
+{
+  "arxiv": [
+    {
+      "id": "http://arxiv.org/abs/2205.07246v3",
+      "title": "FreeMatch: Self-adaptive Thresholding for Semi-supervised Learning",
+      "authors": [
+        "Yidong Wang",
+        "Hao Chen",
+        "Qiang Heng",
+        "Wenxin Hou",
+        "Yue Fan",
+        "Zhen Wu",
+        "Jindong Wang",
+        "Marios Savvides",
+        "Takahiro Shinozaki",
+        "Bhiksha Raj",
+        "Bernt Schiele",
+        "Xing Xie"
+      ],
+      "published": "2022-05-15T10:07:52Z",
+      "abstract": "Semi-supervised Learning (SSL) has witnessed great success owing to the impressive performances brought by various methods based on pseudo labeling and consistency regularization. However, we argue that existing methods might fail to utilize the unlabeled data more effectively since they either use a pre-defined / fixed threshold or an ad-hoc threshold adjusting scheme, resulting in inferior performance and slow convergence. We first analyze a motivating example to obtain intuitions on the relationship between the desirable threshold and model's learning status. Based on the analysis, we hence propose FreeMatch to adjust the confidence threshold in a self-adaptive manner according to the model's learning status. We further introduce a self-adaptive class fairness regularization penalty to encourage the model for diverse predictions during the early training stage. Extensive experiments indicate the superiority of FreeMatch especially when the labeled data are extremely rare. FreeMatch achieves 5.78%, 13.59%, and 1.28% error rate reduction over the latest state-of-the-art method FlexMatch on CIFAR-10 with 1 label per class, STL-10 with 4 labels per class, and ImageNet with 100 labels per class, respectively. Moreover, FreeMatch can also boost the performance of imbalanced SSL. The codes can be found at https://github.com/microsoft/Semi-supervised-learning."
+    },
+    {
+      "id": "http://arxiv.org/abs/2312.02366v4",
+      "title": "Evaluating General Purpose Vision Foundation Models for Medical Image Analysis: An Experimental Study of DINOv2 on Radiology Benchmarks",
+      "authors": [
+        "Mohammed Baharoon",
+        "Waseem Qureshi",
+        "Jiahong Ouyang",
+        "Yanwu Xu",
+        "Abdulrhman Aljouie",
+        "Wei Peng"
+      ],
+      "published": "2023-12-04T21:47:10Z",
+      "abstract": "The integration of deep learning systems into healthcare has been hindered by the resource-intensive process of data annotation and the inability of these systems to generalize to different data distributions. Foundation models, which are models pre-trained on large datasets, have emerged as a solution to reduce reliance on annotated data and enhance model generalizability and robustness. DINOv2 is an open-source foundation model pre-trained with self-supervised learning on 142 million curated natural images that exhibits promising capabilities across various vision tasks. Nevertheless, a critical question remains unanswered regarding DINOv2's adaptability to radiological imaging, and whether its features are sufficiently general to benefit radiology image analysis. Therefore, this study comprehensively evaluates the performance DINOv2 for radiology, conducting over 200 evaluations across diverse modalities (X-ray, CT, and MRI). To measure the effectiveness and generalizability of DINOv2's feature representations, we analyze the model across medical image analysis tasks including disease classification and organ segmentation on both 2D and 3D images, and under different settings like kNN, few-shot learning, linear-probing, end-to-end fine-tuning, and parameter-efficient fine-tuning. Comparative analyses with established supervised, self-supervised, and weakly-supervised models reveal DINOv2's superior performance and cross-task generalizability. The findings contribute insights to potential avenues for optimizing pre-training strategies for medical imaging and enhancing the broader understanding of DINOv2's role in bridging the gap between natural and radiological image analysis. Our code is available at https://github.com/MohammedSB/DINOv2ForRadiology"
+    },
+    {
+      "id": "http://arxiv.org/abs/1706.04599v2",
+      "title": "On Calibration of Modern Neural Networks",
+      "authors": [
+        "Chuan Guo",
+        "Geoff Pleiss",
+        "Yu Sun",
+        "Kilian Q. Weinberger"
+      ],
+      "published": "2017-06-14T17:33:50Z",
+      "abstract": "Confidence calibration -- the problem of predicting probability estimates representative of the true correctness likelihood -- is important for classification models in many applications. We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated. Through extensive experiments, we observe that depth, width, weight decay, and Batch Normalization are important factors influencing calibration. We evaluate the performance of various post-processing calibration methods on state-of-the-art architectures with image and document classification datasets. Our analysis and experiments not only offer insights into neural network learning, but also provide a simple and straightforward recipe for practical settings: on most datasets, temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions."
+    },
+    {
+      "id": "http://arxiv.org/abs/1911.09785v2",
+      "title": "ReMixMatch: Semi-Supervised Learning with Distribution Alignment and Augmentation Anchoring",
+      "authors": [
+        "David Berthelot",
+        "Nicholas Carlini",
+        "Ekin D. Cubuk",
+        "Alex Kurakin",
+        "Kihyuk Sohn",
+        "Han Zhang",
+        "Colin Raffel"
+      ],
+      "published": "2019-11-21T23:44:25Z",
+      "abstract": "We improve the recently-proposed \"MixMatch\" semi-supervised learning algorithm by introducing two new techniques: distribution alignment and augmentation anchoring. Distribution alignment encourages the marginal distribution of predictions on unlabeled data to be close to the marginal distribution of ground-truth labels. Augmentation anchoring feeds multiple strongly augmented versions of an input into the model and encourages each output to be close to the prediction for a weakly-augmented version of the same input. To produce strong augmentations, we propose a variant of AutoAugment which learns the augmentation policy while the model is being trained. Our new algorithm, dubbed ReMixMatch, is significantly more data-efficient than prior work, requiring between $5\\times$ and $16\\times$ less data to reach the same accuracy. For example, on CIFAR-10 with 250 labeled examples we reach $93.73\\%$ accuracy (compared to MixMatch's accuracy of $93.58\\%$ with $4{,}000$ examples) and a median accuracy of $84.92\\%$ with just four labels per class. We make our code and data open-source at https://github.com/google-research/remixmatch."
+    },
+    {
+      "id": "http://arxiv.org/abs/2408.08058v1",
+      "title": "Navigating Data Scarcity using Foundation Models: A Benchmark of Few-Shot and Zero-Shot Learning Approaches in Medical Imaging",
+      "authors": [
+        "Stefano Woerner",
+        "Christian F. Baumgartner"
+      ],
+      "published": "2024-08-15T09:55:51Z",
+      "abstract": "Data scarcity is a major limiting factor for applying modern machine learning techniques to clinical tasks. Although sufficient data exists for some well-studied medical tasks, there remains a long tail of clinically relevant tasks with poor data availability. Recently, numerous foundation models have demonstrated high suitability for few-shot learning (FSL) and zero-shot learning (ZSL), potentially making them more accessible to practitioners. However, it remains unclear which foundation model performs best on FSL medical image analysis tasks and what the optimal methods are for learning from limited data. We conducted a comprehensive benchmark study of ZSL and FSL using 16 pretrained foundation models on 19 diverse medical imaging datasets. Our results indicate that BiomedCLIP, a model pretrained exclusively on medical data, performs best on average for very small training set sizes, while very large CLIP models pretrained on LAION-2B perform best with slightly more training samples. However, simply fine-tuning a ResNet-18 pretrained on ImageNet performs similarly with more than five training examples per class. Our findings also highlight the need for further research on foundation models specifically tailored for medical applications and the collection of more datasets to train these models."
+    },
+    {
+      "id": "http://arxiv.org/abs/2401.10815v3",
+      "title": "Exploring scalable medical image encoders beyond text supervision",
+      "authors": [
+        "Fernando P\u00e9rez-Garc\u00eda",
+        "Harshita Sharma",
+        "Sam Bond-Taylor",
+        "Kenza Bouzid",
+        "Valentina Salvatelli",
+        "Maximilian Ilse",
+        "Shruthi Bannur",
+        "Daniel C. Castro",
+        "Anton Schwaighofer",
+        "Matthew P. Lungren",
+        "Maria Teodora Wetscherek",
+        "Noel Codella",
+        "Stephanie L. Hyland",
+        "Javier Alvarez-Valle",
+        "Ozan Oktay"
+      ],
+      "published": "2024-01-19T17:02:17Z",
+      "abstract": "Language-supervised pre-training has proven to be a valuable method for extracting semantically meaningful features from images, serving as a foundational element in multimodal systems within the computer vision and medical imaging domains. However, the computed features are limited by the information contained in the text, which is particularly problematic in medical imaging, where the findings described by radiologists focus on specific observations. This challenge is compounded by the scarcity of paired imaging-text data due to concerns over leakage of personal health information. In this work, we fundamentally challenge the prevailing reliance on language supervision for learning general-purpose biomedical imaging encoders. We introduce RAD-DINO, a biomedical image encoder pre-trained solely on unimodal biomedical imaging data that obtains similar or greater performance than state-of-the-art biomedical language-supervised models on a diverse range of benchmarks. Specifically, the quality of learned representations is evaluated on standard imaging tasks (classification and semantic segmentation), and a vision-language alignment task (text report generation from images). To further demonstrate the drawback of language supervision, we show that features from RAD-DINO correlate with other medical records (e.g., sex or age) better than language-supervised models, which are generally not mentioned in radiology reports. Finally, we conduct a series of ablations determining the factors in RAD-DINO's performance; notably, we observe that RAD-DINO's downstream performance scales well with the quantity and diversity of training data, demonstrating that image-only supervision is a scalable approach for training a foundational biomedical image encoder. Model weights of RAD-DINO trained on publicly available datasets are available at https://huggingface.co/microsoft/rad-dino."
+    },
+    {
+      "id": "http://arxiv.org/abs/2404.16000v2",
+      "title": "A comprehensive and easy-to-use multi-domain multi-task medical imaging meta-dataset",
+      "authors": [
+        "Stefano Woerner",
+        "Arthur Jaques",
+        "Christian F. Baumgartner"
+      ],
+      "published": "2024-04-24T17:27:57Z",
+      "abstract": "While the field of medical image analysis has undergone a transformative shift with the integration of machine learning techniques, the main challenge of these techniques is often the scarcity of large, diverse, and well-annotated datasets. Medical images vary in format, size, and other parameters and therefore require extensive preprocessing and standardization, for usage in machine learning. Addressing these challenges, we introduce the Medical Imaging Meta-Dataset (MedIMeta), a novel multi-domain, multi-task meta-dataset. MedIMeta contains 19 medical imaging datasets spanning 10 different domains and encompassing 54 distinct medical tasks, all of which are standardized to the same format and readily usable in PyTorch or other ML frameworks. We perform a technical validation of MedIMeta, demonstrating its utility through fully supervised and cross-domain few-shot learning baselines."
+    },
+    {
+      "id": "http://arxiv.org/abs/2001.07685v2",
+      "title": "FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence",
+      "authors": [
+        "Kihyuk Sohn",
+        "David Berthelot",
+        "Chun-Liang Li",
+        "Zizhao Zhang",
+        "Nicholas Carlini",
+        "Ekin D. Cubuk",
+        "Alex Kurakin",
+        "Han Zhang",
+        "Colin Raffel"
+      ],
+      "published": "2020-01-21T18:32:27Z",
+      "abstract": "Semi-supervised learning (SSL) provides an effective means of leveraging unlabeled data to improve a model's performance. In this paper, we demonstrate the power of a simple combination of two common SSL methods: consistency regularization and pseudo-labeling. Our algorithm, FixMatch, first generates pseudo-labels using the model's predictions on weakly-augmented unlabeled images. For a given image, the pseudo-label is only retained if the model produces a high-confidence prediction. The model is then trained to predict the pseudo-label when fed a strongly-augmented version of the same image. Despite its simplicity, we show that FixMatch achieves state-of-the-art performance across a variety of standard semi-supervised learning benchmarks, including 94.93% accuracy on CIFAR-10 with 250 labels and 88.61% accuracy with 40 -- just 4 labels per class. Since FixMatch bears many similarities to existing SSL methods that achieve worse performance, we carry out an extensive ablation study to tease apart the experimental factors that are most important to FixMatch's success. We make our code available at https://github.com/google-research/fixmatch."
+    },
+    {
+      "id": "http://arxiv.org/abs/2109.14433v3",
+      "title": "Multi-loss ensemble deep learning for chest X-ray classification",
+      "authors": [
+        "Sivaramakrishnan Rajaraman",
+        "Ghada Zamzmi",
+        "Sameer Antani"
+      ],
+      "published": "2021-09-29T14:14:04Z",
+      "abstract": "Medical images commonly exhibit multiple abnormalities. Predicting them requires multi-class classifiers whose training and desired reliable performance can be affected by a combination of factors, such as, dataset size, data source, distribution, and the loss function used to train the deep neural networks. Currently, the cross-entropy loss remains the de-facto loss function for training deep learning classifiers. This loss function, however, asserts equal learning from all classes, leading to a bias toward the majority class. In this work, we benchmark various state-of-the-art loss functions that are suitable for multi-class classification, critically analyze model performance, and propose improved loss functions. We select a pediatric chest X-ray (CXR) dataset that includes images with no abnormality (normal), and those exhibiting manifestations consistent with bacterial and viral pneumonia. We construct prediction-level and model-level ensembles, respectively, to improve classification performance. Our results show that compared to the individual models and the state-of-the-art literature, the weighted averaging of the predictions for top-3 and top-5 model-level ensembles delivered significantly superior classification performance (p < 0.05) in terms of MCC (0.9068, 95% confidence interval (0.8839, 0.9297)) metric. Finally, we performed localization studies to interpret model behaviors to visualize and confirm that the individual models and ensembles learned meaningful features and highlighted disease manifestations."
+    },
+    {
+      "id": "http://arxiv.org/abs/2303.00915v3",
+      "title": "BiomedCLIP: a multimodal biomedical foundation model pretrained from fifteen million scientific image-text pairs",
+      "authors": [
+        "Sheng Zhang",
+        "Yanbo Xu",
+        "Naoto Usuyama",
+        "Hanwen Xu",
+        "Jaspreet Bagga",
+        "Robert Tinn",
+        "Sam Preston",
+        "Rajesh Rao",
+        "Mu Wei",
+        "Naveen Valluri",
+        "Cliff Wong",
+        "Andrea Tupini",
+        "Yu Wang",
+        "Matt Mazzola",
+        "Swadheen Shukla",
+        "Lars Liden",
+        "Jianfeng Gao",
+        "Angela Crabtree",
+        "Brian Piening",
+        "Carlo Bifulco",
+        "Matthew P. Lungren",
+        "Tristan Naumann",
+        "Sheng Wang",
+        "Hoifung Poon"
+      ],
+      "published": "2023-03-02T02:20:04Z",
+      "abstract": "Biomedical data is inherently multimodal, comprising physical measurements and natural language narratives. A generalist biomedical AI model needs to simultaneously process different modalities of data, including text and images. Therefore, training an effective generalist biomedical model requires high-quality multimodal data, such as parallel image-text pairs. Here, we present PMC-15M, a novel dataset that is two orders of magnitude larger than existing biomedical multimodal datasets such as MIMIC-CXR, and spans a diverse range of biomedical image types. PMC-15M contains 15 million biomedical image-text pairs collected from 4.4 million scientific articles. Based on PMC-15M, we have pretrained BiomedCLIP, a multimodal foundation model, with domain-specific adaptations tailored to biomedical vision-language processing. We conducted extensive experiments and ablation studies on standard biomedical imaging tasks from retrieval to classification to visual question-answering (VQA). BiomedCLIP achieved new state-of-the-art results in a wide range of standard datasets, substantially outperforming prior approaches. Intriguingly, by large-scale pretraining on diverse biomedical image types, BiomedCLIP even outperforms state-of-the-art radiology-specific models such as BioViL in radiology-specific tasks such as RSNA pneumonia detection. In summary, BiomedCLIP is a fully open-access foundation model that achieves state-of-the-art performance on various biomedical tasks, paving the way for transformative multimodal biomedical discovery and applications. We release our models at https://aka.ms/biomedclip to facilitate future research in multimodal biomedical AI."
+    }
+  ],
+  "dois": [
+    {
+      "doi": "10.1038/s41597-025-04866-4",
+      "url": "https://doi.org/10.1038/s41597-025-04866-4",
+      "title": "A comprehensive and easy-to-use multi-domain multi-task medical imaging meta-dataset",
+      "venue": "Scientific Data",
+      "published_year": 2025,
+      "authors": [
+        "Stefano Woerner",
+        "Arthur Jaques",
+        "Christian F. Baumgartner"
+      ],
+      "crossref_abstract": "<jats:title>Abstract</jats:title>\n          <jats:p>While the field of medical image analysis has undergone a transformative shift with the integration of machine learning techniques, the main challenge of these techniques is often the scarcity of large, diverse, and well-annotated datasets. Medical images vary in format, size, and other parameters and therefore require extensive preprocessing and standardization, for usage in machine learning. Addressing these challenges, we introduce the Medical Imaging Meta-Dataset (MedIMeta), a novel multi-domain, multi-task meta-dataset. MedIMeta contains 19 medical imaging datasets spanning 10 different domains and encompassing 54 distinct medical tasks, all of which are standardized to the same format and readily usable in PyTorch or other ML frameworks. We perform a technical validation of MedIMeta, demonstrating its utility through fully supervised and cross-domain few-shot learning baselines.</jats:p>",
+      "openalex_abstract": "While the field of medical image analysis has undergone a transformative shift with the integration of machine learning techniques, the main challenge of these techniques is often the scarcity of large, diverse, and well-annotated datasets. Medical images vary in format, size, and other parameters and therefore require extensive preprocessing and standardization, for usage in machine learning. Addressing these challenges, we introduce the Medical Imaging Meta-Dataset (MedIMeta), a novel multi-domain, multi-task meta-dataset. MedIMeta contains 19 medical imaging datasets spanning 10 different domains and encompassing 54 distinct medical tasks, all of which are standardized to the same format and readily usable in PyTorch or other ML frameworks. We perform a technical validation of MedIMeta, demonstrating its utility through fully supervised and cross-domain few-shot learning baselines.",
+      "cited_by_count": 30
+    },
+    {
+      "doi": "10.1016/j.cell.2018.02.010",
+      "url": "https://doi.org/10.1016/j.cell.2018.02.010",
+      "title": "Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning",
+      "venue": "Cell",
+      "published_year": 2018,
+      "authors": [
+        "Daniel S. Kermany",
+        "Michael Goldbaum",
+        "Wenjia Cai",
+        "Carolina C.S. Valentim",
+        "Huiying Liang",
+        "Sally L. Baxter",
+        "Alex McKeown",
+        "Ge Yang"
+      ],
+      "crossref_abstract": "",
+      "openalex_abstract": "",
+      "cited_by_count": 5895
+    },
+    {
+      "doi": "10.1007/978-3-658-36932-3_61",
+      "url": "https://doi.org/10.1007/978-3-658-36932-3_61",
+      "title": "Realistic Evaluation of FixMatch on Imbalanced Medical Image Classification Tasks",
+      "venue": "Informatik aktuell",
+      "published_year": 2022,
+      "authors": [
+        "Maximilian Zenk",
+        "David Zimmerer",
+        "Fabian Isensee",
+        "Paul F. J\u00e4ger",
+        "Jakob Wasserthal",
+        "Klaus Maier-Hein"
+      ],
+      "crossref_abstract": "",
+      "openalex_abstract": "",
+      "cited_by_count": 7
+    },
+    {
+      "doi": "10.1038/s42256-021-00338-7",
+      "url": "https://doi.org/10.1038/s42256-021-00338-7",
+      "title": "AI for radiographic COVID-19 detection selects shortcuts over signal",
+      "venue": "Nature Machine Intelligence",
+      "published_year": 2021,
+      "authors": [
+        "Alex J. DeGrave",
+        "Joseph D. Janizek",
+        "Su-In Lee"
+      ],
+      "crossref_abstract": "",
+      "openalex_abstract": "Artificial intelligence (AI) researchers and radiologists have recently reported AI systems that accurately detect COVID-19 in chest radiographs. However, the robustness of these systems remains unclear. Using state-of-the-art techniques in explainable AI, we demonstrate that recent deep learning systems to detect COVID-19 from chest radiographs rely on confounding factors rather than medical pathology, creating an alarming situation in which the systems appear accurate, but fail when tested in new hospitals. We observe that the approach to obtain training data for these AI systems introduces a nearly ideal scenario for AI to learn these spurious \u2018shortcuts\u2019. Because this approach to data collection has also been used to obtain training data for the detection of COVID-19 in computed tomography scans and for medical imaging tasks related to other diseases, our study reveals a far-reaching problem in medical-imaging AI. In addition, we show that evaluation of a model on external data is insufficient to ensure AI systems rely on medically relevant pathology, because the undesired \u2018shortcuts\u2019 learned by AI systems may not impair performance in new hospitals. These findings demonstrate that explainable AI should be seen as a prerequisite to clinical deployment of machine-learning healthcare models.",
+      "cited_by_count": 1052
+    }
+  ]
+}

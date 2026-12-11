@@ -14,6 +14,8 @@ __pycache__/
 *$py.class
 .pytest_cache/
 .ipynb_checkpoints/
+cache/
+*.tar.gz
 
 # Model checkpoints & weights (keep out of git)
 *.pt

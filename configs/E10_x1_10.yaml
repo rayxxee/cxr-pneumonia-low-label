@@ -1,0 +1,18 @@
+mode: linear_probe
+domain: domain_a
+result_tag: E10_x1_10
+backbone: rad_dino
+preprocess: letterbox_trim
+label_fraction: 0.1
+c_grid:
+- 0.01
+- 0.1
+- 1.0
+- 10.0
+- 50.0
+class_weight_grid:
+- null
+- balanced
+l2_norm_grid:
+- true
+- false

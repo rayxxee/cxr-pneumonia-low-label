@@ -1,0 +1,17 @@
+mode: supervised
+domain: domain_a
+result_tag: E3
+arch: baseline_cnn
+in_channels: 1
+norm_mode: medimeta
+preprocess: raw
+label_fraction: 0.25
+aug_policy: none
+loss: weighted_ls
+label_smoothing: 0.05
+epochs: 45
+patience: 12
+batch_size: 64
+lr: 0.001
+weight_decay: 0.0001
+amp: true
