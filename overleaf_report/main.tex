@@ -19,6 +19,10 @@
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{float}
+\usepackage{pdflscape}
+\usepackage{afterpage}
+\usepackage[section]{placeins}
+\usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage[numbers,sort&compress]{natbib}
@@ -30,13 +34,15 @@
 % EDIT GROUP & MEMBER DETAILS HERE BEFORE FINAL SUBMISSION
 % ============================================================================
 \newcommand{\ProjectID}{CS320 — Project P06}
-\newcommand{\GroupNumber}{Group [XX]}
-\newcommand{\MemberOneName}{Rayyan [Last Name]}
-\newcommand{\MemberOneReg}{[CMS / Reg. No. 1]}
-\newcommand{\MemberTwoName}{[Group Member 2 Full Name]}
-\newcommand{\MemberTwoReg}{[CMS / Reg. No. 2]}
-\newcommand{\MemberThreeName}{[Group Member 3 Full Name]}
-\newcommand{\MemberThreeReg}{[CMS / Reg. No. 3]}
+\newcommand{\GroupNumber}{Group \textless GROUP\_NUMBER\textgreater}
+\newcommand{\MemberOneName}{Muhammad Rayyan}
+\newcommand{\MemberOneReg}{503597}
+\newcommand{\MemberTwoName}{Shahzad Jatoi}
+\newcommand{\MemberTwoReg}{515796}
+\newcommand{\MemberThreeName}{Ali Ahmad Khan}
+\newcommand{\MemberThreeReg}{502967}
+\newcommand{\ub}{\_\allowbreak}
+\newcounter{savedtable}
 
 % Colors & Custom Styling
 \definecolor{nustblue}{RGB}{15,56,108}
@@ -51,8 +57,8 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\footnotesize\textcolor{nustblue}{\textbf{CS320: ANN \& Deep Learning (Project P06)}}}
-\rhead{\footnotesize\textcolor{gray}{Pediatric Pneumonia Classification (25\% Labels)}}
+\lhead{\footnotesize\textcolor{nustblue}{\textbf{CS320 P06}}}
+\rhead{\footnotesize\textcolor{gray}{Label-Efficient Pediatric Pneumonia CXR Classification}}
 \cfoot{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 
@@ -98,15 +104,7 @@
     {\normalsize \textbf{\textcolor{nustblue}{Abstract}}}
 \end{center}
 \small
-Distinguishing bacterial pneumonia, viral pneumonia, and healthy lungs on pediatric chest X-rays (CXRs) supports timely clinical triage, yet expert radiographic annotation is scarce and expensive. In this study (\ProjectID), we investigate 3-class pediatric CXR classification (\texttt{NORMAL}, \texttt{BACTERIA}, \texttt{VIRUS}) on the standardized MedIMeta \texttt{pneumonia} benchmark ($N=5{,}856$ radiographs) under a strict \textbf{25\% training-label budget} ($1{,}104$ labeled training images across three nested stratified seeds: $42, 123, 2026$).
-
-Before training any neural network, a systematic dataset audit revealed three decisive properties: (1) zero cross-split patient leakage, (2) a highly significant class-prior shift between official validation and test splits ($\chi^2 = 40.19, p = 1.88 \times 10^{-9}$), motivating unweighted validation Macro-F1 selection, and (3) a severe \textbf{black-border letterbox shortcut}, where a linear probe restricted exclusively to the outer 10\% border frame (with the entire $180\times 180$ chest interior zeroed out) achieved $0.6785$ validation Macro-F1 versus $0.3333$ uniform chance.
-
-To prevent confounding, we evaluate two strictly separated experimental tracks under a code-enforced single-read test protocol (\texttt{test\_access.log}):
-\begin{itemize}
-    \item \textbf{Domain A (Strictly 25\% Labeled Only):} The required randomly initialized 3-block baseline CNN (\texttt{E1}, $93{,}059$ parameters) reaches only $0.5878 \pm 0.0186$ test Macro-F1 due to minority \texttt{VIRUS} collapse ($0.3339$ F1) and heavy reliance on letterbox borders ($47.98\%$ outer-frame Grad-CAM energy). Naive data augmentation alone degrades this small scratch model (\texttt{E2}: $0.5130$), whereas class-weighted label smoothing rescues \texttt{VIRUS} recall (\texttt{E3}: $0.6588$). Fine-tuning an ImageNet-pretrained \texttt{ConvNeXt-Tiny} with light CXR-safe augmentation and weighted label smoothing (\texttt{E7}) reaches $0.8311 \pm 0.0328$ test Macro-F1—surpassing the $100\%$-label scratch CNN (\texttt{E0}: $0.6912$) by $+0.1399$ while cutting Grad-CAM border reliance by $42\%$ relative ($0.2774$). Frozen linear probing and rank-8 LoRA adaptation ($0.34\%$ trainable weights) of the radiology self-supervised foundation encoder \texttt{RAD-DINO} achieve the strongest Domain A performance: \texttt{X1\_rad\_dino\_trim} reaches $\mathbf{0.8916 \pm 0.0083}$ test Macro-F1 (AUROC $0.9746$, $+0.3019$ over \texttt{E1}, $p < 0.0001$), and \texttt{A4\_lora\_raddino} reaches $\mathbf{0.8913 \pm 0.0051}$. Remarkably, with just $10\%$ labels ($442$ images), \texttt{RAD-DINO} ($0.8748$) outperforms the $100\%$-label scratch CNN by $+0.1836$.
-    \item \textbf{Domain B (25\% Labeled + 75\% Unlabeled Pool Without Labels):} High-threshold FixMatch ($\tau=0.95$, \texttt{E8\_fm}) improves \texttt{E7} to $\mathbf{0.8611 \pm 0.0178}$ test Macro-F1 and achieves the study's best probability calibration ($\mathrm{ECE} = 0.0398 \pm 0.0092$), outperforming adaptive FreeMatch+DA (\texttt{X3}: $0.8503$) by maintaining higher pseudo-label purity ($92.8\text{--}97.0\%$ vs.\ $81.4\text{--}83.2\%$). Self-training on frozen \texttt{RAD-DINO} features (\texttt{X2\_rad\_dino}) attains $\mathbf{0.8983 \pm 0.0018}$, a non-significant $+0.0057$ edge over supervised \texttt{X1\_rad\_dino} ($p = 0.2600$).
-\end{itemize}
+Distinguishing bacterial pneumonia, viral pneumonia, and healthy lungs on pediatric chest X-rays supports timely triage, yet expert annotation is scarce and expensive. We study 3-class classification (\texttt{NORMAL}, \texttt{BACTERIA}, \texttt{VIRUS}) on the MedIMeta \texttt{pneumonia} benchmark ($N = 5{,}856$) under a strict \textbf{25\% label budget} ($1{,}104$ labeled training images; three nested stratified seeds: $42, 123, 2026$). A pre-training audit found zero cross-split patient leakage, a significant class-prior shift between validation and test ($\chi^2 = 40.19$, $p = 1.88\times 10^{-9}$), and a black-border letterbox shortcut: a linear probe seeing only the outer 10\% frame reaches $0.6785$ validation Macro-F1 versus $0.3333$ chance. We evaluate two separated tracks under a code-enforced single-read test protocol. In \textbf{Domain A} (25\% labels only), the scratch baseline CNN (\texttt{E1}) reaches $0.5878 \pm 0.0186$ test Macro-F1 with $47.98\%$ of its Grad-CAM energy on the border. Fine-tuned \texttt{ConvNeXt-Tiny} (\texttt{E7}) reaches $0.8311 \pm 0.0328$ and cuts border reliance by $42\%$ relative ($0.2774$). Frozen \texttt{RAD-DINO} probing (\texttt{X1\_rad\_dino\_trim}, $0.8916 \pm 0.0083$) and rank-8 LoRA (\texttt{A4\_lora\_raddino}, $0.8913 \pm 0.0051$) perform best; with only 10\% labels, \texttt{RAD-DINO} ($0.8748$) exceeds the 100\%-label scratch CNN ($0.6912$). In \textbf{Domain B} (adding 75\% unlabeled images), FixMatch with $\tau = 0.95$ (\texttt{E8\_fm}) improves \texttt{E7} to $0.8611 \pm 0.0178$ with the best calibration (ECE $0.0398 \pm 0.0092$) and outperforms FreeMatch+DA ($0.8503$) through higher pseudo-label purity. Self-training on \texttt{RAD-DINO} features gives no statistically significant gain over supervised probing ($p = 0.26$).
 \vspace{0.1cm}
 \end{minipage}%
 }
@@ -129,17 +127,20 @@ To prevent confounding, we evaluate two strictly separated experimental tracks u
 \section{Problem, Dataset, and Task Definition}
 
 \subsection{Clinical Motivation and the Label-Scarcity Bottleneck}
-Pediatric community-acquired pneumonia remains a leading cause of childhood morbidity worldwide. When a child presents with acute respiratory distress, a frontal chest X-ray (CXR) is routinely ordered to help clinicians differentiate three actionable states: (i) \textbf{healthy lungs} (\texttt{NORMAL}), (ii) \textbf{bacterial pneumonia} (\texttt{BACTERIA}), which typically presents with focal lobar consolidation and warrants prompt antibiotic therapy, and (iii) \textbf{viral pneumonia} (\texttt{VIRUS}), which more commonly produces bilateral interstitial or perihilar markings where unnecessary antibiotics drive antimicrobial resistance \cite{kermany2018identifying,rajaraman2021multiloss}.
+Pediatric community-acquired pneumonia remains a leading cause of childhood morbidity worldwide. When a child presents with acute respiratory distress, a frontal chest X-ray (CXR) is routinely ordered to help clinicians differentiate three actionable states: (i) \textbf{healthy lungs} (\texttt{NORMAL}), (ii) \textbf{bacterial pneumonia} (\texttt{BACTERIA}), which typically presents with focal lobar consolidation and warrants prompt antibiotic therapy, and (iii) \textbf{viral pneumonia} (\texttt{VIRUS}), which more commonly produces bilateral interstitial or perihilar markings where unnecessary antibiotics drive antimicrobial resistance \cite{kermany2018identifying,bradley2011pneumonia}.
 
 From a deep learning perspective, hospitals accumulate thousands of raw digital radiographs rapidly, but obtaining reliable ground-truth labels requires consensus grading by experienced pediatric radiologists alongside clinical follow-up. Consequently, real-world medical AI pipelines frequently face \emph{label scarcity}: abundant unlabeled or archival images, but only a small fraction of verified labels. Our assigned project (\textbf{P06}) models this exact bottleneck by restricting supervised training to a \textbf{stratified 25\% subset} of the training split while keeping official validation and test benchmarks untouched.
 
 \subsection{Dataset Modality, Targets, and Split Distribution Shift}
-We use the standardized \texttt{pneumonia} dataset from \textbf{MedIMeta} (\texttt{medimeta v0.0.6}) \cite{woerner2025medimeta}, derived from the Guangzhou Women and Children's Medical Center pediatric cohort of Kermany et al.\ \cite{kermany2018identifying} (patients aged 1--5 years). Each sample is a single-channel grayscale frontal CXR stored in 8-bit unsigned integer format (\texttt{uint8} $\in [0,255]$) at standardized spatial resolution $1 \times 224 \times 224$. Programmatic inspection of \texttt{MedIMeta} confirmed two tasks on disk; we target the 3-class task \texttt{task\_name = "disease class"} with canonical class indices $\{0: \texttt{NORMAL},\; 1: \texttt{BACTERIA},\; 2: \texttt{VIRUS}\}$. Cross-checking \texttt{info.yaml}, \texttt{annotations.csv}, \texttt{images.hdf5}, and raw TIFF files verified complete agreement across all $5{,}856$ samples.
+{\emergencystretch=1.5em
+We use the standardized \texttt{pneumonia} dataset from \textbf{MedIMeta} (\texttt{medimeta v0.0.6}) \cite{woerner2025medimeta}, derived from the Guangzhou Women and Children's Medical Center pediatric cohort of Kermany et al.\ \cite{kermany2018identifying} (patients aged 1--5 years). Each sample is a single-channel grayscale frontal CXR stored in 8-bit unsigned integer format (\texttt{uint8} $\in [0,255]$) at standardized spatial resolution $1 \times 224 \times 224$. Programmatic inspection of \texttt{MedIMeta} confirmed two tasks on disk; we target the 3-class task \texttt{task\_name = "disease class"} with canonical class indices $\{0: \texttt{NORMAL},\; 1: \texttt{BACTERIA},\; 2: \texttt{VIRUS}\}$. Cross-checking \texttt{info.yaml}, \texttt{annotations.csv}, \texttt{images.hdf5}, and raw TIFF files verified complete agreement across all $5{,}856$ samples.\par}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Official MedIMeta split counts and deterministic nested stratified training subsets (identical class counts across seeds $42, 123, 2026$). Note the pronounced class-proportion shift between \texttt{val} and \texttt{test} ($\chi^2 = 40.19, p = 1.88 \times 10^{-9}$).}
 \label{tab:splits}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
@@ -157,7 +158,7 @@ Official \texttt{test} (Unchanged, Locked) & 624 & 234 (37.50\%) & 242 (38.78\%)
 
 Table~\ref{tab:splits} and Figure~\ref{fig:samples_and_splits} highlight two structural challenges. First, within the 25\% training budget, \texttt{BACTERIA} ($527$ images) outnumbers \texttt{VIRUS} ($287$ images) by $1.84\times$, creating a high risk that standard cross-entropy ignores viral cases. Second, comparing official \texttt{split=} against \texttt{original\_split=} reveals that MedIMeta carved \texttt{val} ($817$ images) out of Kermany's original training set ($5{,}232$ images) while preserving the original $624$-image test set. A Pearson chi-square test confirms a large class-prior shift between \texttt{val} ($52.75\%$ \texttt{BACTERIA}, $23.01\%$ \texttt{NORMAL}) and \texttt{test} ($38.78\%$ \texttt{BACTERIA}, $37.50\%$ \texttt{NORMAL}; $\chi^2 = 40.19$, $\mathrm{df}=2$, $p = 1.88 \times 10^{-9}$, Cram\'er's $V = 0.167$). Consequently, selecting models by raw validation accuracy would over-reward majority-class bias; we therefore enforce \textbf{unweighted validation Macro-F1} for all model selection and early stopping.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.55\textwidth}
     \centering
@@ -179,12 +180,14 @@ Medical imaging benchmarks are notoriously vulnerable to patient overlap and acq
     \item \textbf{The Letterbox Border Shortcut:} Across \texttt{train}, \texttt{NORMAL} scans have higher mean pixel intensity ($100.80$ vs.\ $83.28$ \texttt{BACTERIA} and $84.42$ \texttt{VIRUS}; Kruskal-Wallis $H = 671.90, p = 1.25 \times 10^{-146}$) and much narrower original aspect ratios (median width/height $1.223$ vs.\ $1.480$ and $1.506$; $H = 1388.87, p < 10^{-300}$). Because MedIMeta aspect-preserves rectangular X-rays into $224\times 224$ squares by adding zero-valued black bars at the top and bottom, pneumonia scans contain $33.28\%\text{--}36.04\%$ exact-zero pixels versus $23.59\%$ for \texttt{NORMAL}.
 \end{enumerate}
 
-To quantify how easily a classifier can ``cheat'' without reading lung anatomy, we trained logistic regression probes on non-anatomical features (Table~\ref{tab:shortcuts}). Astonishingly, a probe seeing \textbf{only the outer 10\% border frame} ($22$~px margin, with the entire central $180\times 180$ chest cavity erased to zero) achieves \textbf{$0.6785$ validation Macro-F1} ($0.6622 \pm 0.0106$ at 25\% labels) versus $0.3333$ uniform chance! This discovery directly shaped our methodology: any credible improvement must not merely raise Macro-F1, but demonstrably shift visual attribution away from black borders and into the lung fields.
+To quantify how easily a classifier can ``cheat'' without reading lung anatomy, we trained logistic regression probes on non-anatomical features (Table~\ref{tab:shortcuts}). A probe seeing \textbf{only the outer 10\% border frame} ($22$~px margin, with the entire central $180\times 180$ chest cavity erased to zero) achieves \textbf{$0.6785$ validation Macro-F1} ($0.6622 \pm 0.0106$ at 25\% labels) versus $0.3333$ uniform chance. This discovery directly shaped our methodology: any credible improvement must not merely raise Macro-F1, but demonstrably shift visual attribution away from black borders and into the lung fields.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Phase 1 shortcut probes trained on \texttt{train} and evaluated on \texttt{val} (uniform chance Macro-F1 $= 0.3333$). Erasing the lungs entirely and keeping only the outer $22$~px border still yields $0.6785$ Macro-F1.}
 \label{tab:shortcuts}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llrr}
 \toprule
@@ -218,7 +221,7 @@ using raw pixels normalized to $[-1, 1]$ ($\mu=0.5, \sigma=0.5$) and unweighted 
 \subsection{Proposed Multi-Paradigm Architecture and Technical Contributions}
 Figure~\ref{fig:pipeline} illustrates our end-to-end methodological pipeline. Rather than relying on a single black-box heuristic, we systematically test four complementary pillars of label-efficient learning—loss rebalancing, modern transfer learning, radiology foundation representations with parameter-efficient fine-tuning (PEFT), and semi-supervised learning—coupled with border-shortcut and calibration diagnostics.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -245,11 +248,11 @@ Figure~\ref{fig:pipeline} illustrates our end-to-end methodological pipeline. Ra
 \node[trackB, right=0.8cm of sub75, minimum width=4.6cm] (ssl) {\textbf{Pillar 4: Separate Domain B SSL (\texttt{E8}, \texttt{X2}, \texttt{X3})}\\Warm-start \texttt{E7} + \textbf{FixMatch} ($\tau=0.95$, EMA)\\vs.\ \textbf{FreeMatch+DA} \& \texttt{RAD-DINO} Self-Training};
 
 % Val Selection & Post-processing
-\node[gate, right=0.85cm of cnn, minimum width=4.25cm] (val) {\textbf{Validation Gate ($N=817$)}\\Select strictly by \textbf{Macro-F1}\\Fit Temperature $T^*$ on val logits};
+\node[gate, right=0.85cm of cnn, minimum width=4.75cm] (val) {\textbf{Validation Gate ($N=817$)}\\Select strictly by \textbf{Macro-F1}\\Fit Temperature $T^*$ on val logits};
 
-\node[gate, below=0.48cm of val, minimum width=4.25cm, fill=red!6] (test) {\textbf{Locked Test Eval ($N=624$)}\\Single-read \texttt{--final} guard\\(\texttt{results/test\_access.log})};
+\node[gate, below=0.48cm of val, minimum width=4.75cm, fill=red!6] (test) {\textbf{Locked Test Eval ($N=624$)}\\Single-read \texttt{--final} guard\\(\texttt{results/test\_access.log})};
 
-\node[box, above=0.48cm of val, minimum width=4.25cm] (diag) {\textbf{Audit \& Explainability}\\Grad-CAM Outer-10\% Border Mass\\Calibration ECE \& \texttt{S1} Dedup ($606$)};
+\node[box, above=0.48cm of val, minimum width=4.75cm] (diag) {\textbf{Audit \& Explainability}\\Grad-CAM Outer-10\% Border Mass\\Calibration ECE \& \texttt{S1} Dedup ($606$)};
 
 % Arrows
 \draw[arr] (data) -- (sub25);
@@ -304,7 +307,7 @@ When the remaining $3{,}311$ unlabeled training radiographs $\mathcal{D}_U$ are 
     \mathcal{L} = \mathcal{L}_{\text{wLS}}(x_l, y_l) + \lambda_u \cdot \frac{1}{|\mathcal{B}_U|} \sum_{u \in \mathcal{B}_U} \mathbb{I}\!\left[\max_c p_w(c \mid u_w) \ge \tau\right] \mathrm{CE}\!\left(\hat{y},\, p(c \mid u_s)\right), \quad \lambda_u = 1.0,\; \mu = 2.
     \label{eq:fixmatch}
     \end{equation}
-    \item \textbf{Distribution-Aligned FreeMatch (\texttt{X3\_freematch\_da}) \cite{berthelot2020remixmatch,wang2023freematch}:} Replaces FixMatch's fixed $\tau=0.95$ with ReMixMatch distribution alignment ($\tilde{p}_w \propto p_w \cdot \frac{p_{\text{target}}}{\bar{p}_{\text{model}}}$, aligning unlabeled marginal predictions to the 25\% labeled class prior $p_{\text{target}}$) plus FreeMatch self-adaptive class thresholds $\tau_c = \tau_g \cdot \frac{\tilde{p}_c}{\max_j \tilde{p}_j}$ and fairness regularization ($0.01$). Testing \texttt{E8\_fm} against \texttt{X3} directly probes the trade-off between \emph{pseudo-label purity} and \emph{unlabeled coverage}.
+    \item \textbf{Distribution-Aligned FreeMatch (\texttt{X3\_freematch\_da}) \cite{berthelot2020remixmatch,wang2023freematch}:} Replaces FixMatch's fixed $\tau=0.95$ with ReMixMatch distribution alignment ($\tilde{p}_w \propto p_w \cdot \frac{p_{\text{target}}}{\bar{p}_{\text{model}}}$, aligning unlabeled marginal predictions to the 25\% labeled class prior $p_{\text{target}}$) plus FreeMatch self-adaptive class thresholds $\tau_c = \tau_g \cdot \frac{\tilde{p}_c}{\max_j \tilde{p}_j}$ and fairness regularization ($0.01$). Testing \texttt{E8\_fm} against \texttt{X3\_freematch\_da} directly probes the trade-off between \emph{pseudo-label purity} and \emph{unlabeled coverage}.
 \end{itemize}
 
 \textbf{Post-Hoc Temperature Scaling:} Deep neural networks trained on small datasets often output poorly calibrated probabilities \cite{guo2017calibration}. After training, we fit a single scalar temperature $T > 0$ by minimizing negative log-likelihood on validation logits, producing calibrated probabilities $\hat{p}_k = \frac{\exp(z_k/T)}{\sum_j \exp(z_j/T)}$. Dividing by $T > 0$ is strictly monotonic, so it improves confidence reliability (Expected Calibration Error, ECE) without altering a single argmax class prediction.
@@ -319,12 +322,14 @@ To eliminate subset-selection luck, every experiment runs across three fixed ran
 
 \textbf{Radiographically Safe Augmentations:} Standard computer-vision policies can corrupt medical semantics: vertical flips invert gravity-dependent pleural effusions and cardiac anatomy, while aggressive random crops risk cutting out peripheral lung consolidations. We therefore restrict augmentation to two anatomically valid policies: (i) \textbf{\texttt{light}} (horizontal flip $p=0.5$, affine rotation $\pm 10^\circ$, translation $\pm 5\%$, scale $[0.95, 1.05]$, brightness/contrast jitter $\pm 10\%$), and (ii) \textbf{\texttt{strong}} (used for FixMatch/FreeMatch strong views and \texttt{E2} tuning: $\pm 15^\circ$ rotation, $\pm 8\%$ translation, $[0.90, 1.10]$ scale, $\pm 25\%$ jitter, Gaussian blur $p=0.25$, and small random erasing $p=0.20$, scale $2\%\text{--}8\%$).
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Consolidated training hyperparameters and measured Colab runtime across model families.}
 \label{tab:hyperparams}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llllrrrl}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.35cm}lllrrrl}
 \toprule
 \textbf{Exp ID} & \textbf{Backbone (Trainable Params)} & \textbf{Preproc / Aug} & \textbf{Loss} & \textbf{BS} & \textbf{LR (Backbone / Head)} & \textbf{Ep (Pat.)} & \textbf{Sec/Ep (GPU)} \\
 \midrule
@@ -332,9 +337,9 @@ To eliminate subset-selection luck, every experiment runs across three fixed ran
 \texttt{E3} / \texttt{E4} & \texttt{BaselineCNN} ($93.1\text{K}$) & \texttt{raw} / \texttt{none, light} & \texttt{weighted\_ls} & 64 & $10^{-3}$ (AdamW) & 40 (10) & 1.8s--3.1s T4 \\
 \texttt{E5} & \texttt{ConvNeXt-Tiny} ($2.3\text{K}$ head) & \texttt{raw} / \texttt{light} & \texttt{weighted\_ls} & 32 & Frozen / $10^{-3}$ & 25 (8) & 4.1s T4 \\
 \texttt{E7} & \texttt{ConvNeXt-Tiny} ($27.8\text{M}$ full) & \texttt{raw} / \texttt{light} & \texttt{weighted\_ls} & 32 & $5{\times}10^{-5}$ / $5{\times}10^{-4}$ & 35 (10) & 9.1s T4 \\
-\texttt{A4\_lora} & \texttt{RAD-DINO} ViT-B ($297.2\text{K}$ LoRA) & \texttt{raw} / \texttt{light} & \texttt{weighted\_ls} & 32 & $2{\times}10^{-4}$ / $10^{-3}$ & 20 (7) & 16.0s T4 \\
-\texttt{X1\_trim} & \texttt{RAD-DINO} ViT-B (Frozen $768$-d) & \texttt{trim} / \texttt{none} & L2 LogReg & -- & Val-tuned $C \in [0.01,50]$ & L-BFGS & $<1$s CPU (cached) \\
-\texttt{E8\_fm} / \texttt{X3} & \texttt{ConvNeXt-Tiny} (\texttt{E7} warm-start) & \texttt{raw} / \texttt{light+strong} & \texttt{wLS} + SSL & 32 & $5{\times}10^{-5}$ / $3{\times}10^{-4}$ & 20 (7) & 35.8s T4 ($\mu=2$) \\
+\texttt{A4\ub lora\ub raddino} & \texttt{RAD-DINO} ViT-B ($297.2\text{K}$ LoRA) & \texttt{raw} / \texttt{light} & \texttt{weighted\_ls} & 32 & $2{\times}10^{-4}$ / $10^{-3}$ & 20 (7) & 16.0s T4 \\
+\texttt{X1\ub rad\ub dino\ub trim} & \texttt{RAD-DINO} ViT-B (Frozen $768$-d) & \texttt{trim} / \texttt{none} & L2 LogReg & -- & Val-tuned $C \in [0.01,50]$ & L-BFGS & $<1$s CPU (cached) \\
+\texttt{E8\ub fm} / \texttt{X3\ub freematch\ub da} & \texttt{ConvNeXt-Tiny} (\texttt{E7} warm-start) & \texttt{raw} / \texttt{light+strong} & \texttt{wLS} + SSL & 32 & $5{\times}10^{-5}$ / $3{\times}10^{-4}$ & 20 (7) & 35.8s T4 ($\mu=2$) \\
 \bottomrule
 \end{tabular}%
 }
@@ -354,13 +359,23 @@ Because class sizes are imbalanced and shift between \texttt{val} and \texttt{te
 \section{Results and Controlled Comparisons}
 
 \subsection{Domain A: Strictly Supervised 25\%-Label Progression}
-Table~\ref{tab:domain_a} presents the complete 3-seed results for \textbf{Domain A} (generated directly by \texttt{scripts/make\_report\_tables.py} from \texttt{results/final/domain\_a/*.json}; no unlabeled images used). Every row isolates a specific design hypothesis:
+Table~\ref{tab:domain_a} presents the complete 3-seed results for \textbf{Domain A} (generated directly by \texttt{scripts/\allowbreak make\_\allowbreak report\_\allowbreak tables.py} from \texttt{results/\allowbreak final/\allowbreak domain\_\allowbreak a/*.json}; no unlabeled images used). Every row isolates a specific design hypothesis:
 
+\stepcounter{table}% reserve Table 4 for Domain A landscape table
+\afterpage{%
+\begin{landscape}
+\thispagestyle{plain}
+\vspace*{\fill}
 \begin{table}[H]
+\setcounter{savedtable}{\value{table}}%
+\setcounter{table}{3}%
+\renewcommand{\theHtable}{domaina}%
 \centering
 \caption{\textbf{Domain A Results} (strictly 25\% labeled training subset, $N_L=1{,}104$, except 100\% upper scratch reference \texttt{E0}; mean $\pm$ std across seeds $42, 123, 2026$ on official \texttt{val} $N=817$ and \texttt{test} $N=624$).}
 \label{tab:domain_a}
-\resizebox{\textwidth}{!}{%
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrrrrrr}
 \toprule
 \textbf{Exp} & \textbf{Method Summary} & \textbf{Val F1} & \textbf{Test Macro-F1} & \textbf{Bal-Acc} & \textbf{Test Acc} & \textbf{AUROC} & \textbf{NORM F1} & \textbf{BACT F1} & \textbf{VIRUS F1} & \textbf{ECE (Raw$\to$Cal)} \\
@@ -376,17 +391,21 @@ Table~\ref{tab:domain_a} presents the complete 3-seed results for \textbf{Domain
 \texttt{E6} & Fine-tuned \texttt{ConvNeXt-Tiny} & $.8161{\pm}.003$ & $.8161{\pm}.0457$ & $.8276$ & $.8291$ & $.9595$ & $.8107$ & $.9032$ & $.7345$ & $.0554 \to .0545$ \\
 \texttt{E7} & \texttt{E6} + \texttt{light} aug + \texttt{weighted\_ls} & $\mathbf{.8172{\pm}.007}$ & $.8311{\pm}.0328$ & $.8401$ & $.8419$ & $.9613$ & $.8395$ & $.9054$ & $.7483$ & $.0751 \to \mathbf{.0412}$ \\
 \midrule
-\texttt{X1\_dnet} & Frozen ImageNet \texttt{DenseNet121} & $.7842{\pm}.009$ & $.7908{\pm}.0163$ & $.7953$ & $.8013$ & $.9431$ & $.8137$ & $.8458$ & $.7130$ & $.0776 \to .0565$ \\
-\texttt{X1\_dv2} & Frozen \texttt{DINOv2-base} probe & $.7776{\pm}.009$ & $.8181{\pm}.0103$ & $.8170$ & $.8323$ & $.9517$ & $.8683$ & $.8665$ & $.7195$ & $.0921 \to .0692$ \\
-\texttt{X1\_bclip} & Frozen \texttt{BiomedCLIP} probe & $.7896{\pm}.001$ & $.8548{\pm}.0140$ & $.8540$ & $.8681$ & $.9547$ & $.9050$ & $.8973$ & $.7622$ & $.0909 \to .0790$ \\
-\texttt{X1\_rd\_n} & \texttt{RAD-DINO} (\texttt{intensity\_norm}) & $.7983{\pm}.006$ & $.8863{\pm}.0134$ & $.8904$ & $.8958$ & $.9711$ & $.9339$ & $.9177$ & $.8072$ & $.0695 \to .0785$ \\
-\texttt{X1\_rd} & \texttt{RAD-DINO} (\texttt{raw}) probe & $.7978{\pm}.004$ & $\mathbf{.8926{\pm}.0095}$ & $\mathbf{.8954}$ & $\mathbf{.9022}$ & $.9724$ & $.9402$ & $\mathbf{.9215}$ & $\mathbf{.8162}$ & $.0717 \to .0812$ \\
-\textbf{\texttt{X1\_trim}} & \textbf{\texttt{RAD-DINO} (\texttt{trim}, Val Winner)} & $\mathbf{.8060{\pm}.007}$ & $\mathbf{.8916{\pm}.0083}$ & $.8925$ & $\mathbf{.9022}$ & $\mathbf{.9746}$ & $.9445$ & $.9196$ & $.8106$ & $.0825 \to .0785$ \\
-\textbf{\texttt{A4\_lora}} & \textbf{\texttt{RAD-DINO} + LoRA ($r{=}8, 0.34\%$)} & $.8037{\pm}.010$ & $\mathbf{.8913{\pm}.0051}$ & $.8940$ & $.9012$ & $.9743$ & $\mathbf{.9457}$ & $.9149$ & $.8133$ & $.0683 \to .0842$ \\
+\texttt{X1\_densenet121} & Frozen ImageNet \texttt{DenseNet121} & $.7842{\pm}.009$ & $.7908{\pm}.0163$ & $.7953$ & $.8013$ & $.9431$ & $.8137$ & $.8458$ & $.7130$ & $.0776 \to .0565$ \\
+\texttt{X1\_dinov2} & Frozen \texttt{DINOv2-base} probe & $.7776{\pm}.009$ & $.8181{\pm}.0103$ & $.8170$ & $.8323$ & $.9517$ & $.8683$ & $.8665$ & $.7195$ & $.0921 \to .0692$ \\
+\texttt{X1\_biomedclip} & Frozen \texttt{BiomedCLIP} probe & $.7896{\pm}.001$ & $.8548{\pm}.0140$ & $.8540$ & $.8681$ & $.9547$ & $.9050$ & $.8973$ & $.7622$ & $.0909 \to .0790$ \\
+\texttt{X1\_rad\_dino\_intnorm} & \texttt{RAD-DINO} (\texttt{intensity\_norm}) & $.7983{\pm}.006$ & $.8863{\pm}.0134$ & $.8904$ & $.8958$ & $.9711$ & $.9339$ & $.9177$ & $.8072$ & $.0695 \to .0785$ \\
+\texttt{X1\_rad\_dino} & \texttt{RAD-DINO} (\texttt{raw}) probe & $.7978{\pm}.004$ & $\mathbf{.8926{\pm}.0095}$ & $\mathbf{.8954}$ & $\mathbf{.9022}$ & $.9724$ & $.9402$ & $\mathbf{.9215}$ & $\mathbf{.8162}$ & $.0717 \to .0812$ \\
+\textbf{\texttt{X1\_rad\_dino\_trim}} & \textbf{\texttt{RAD-DINO} (\texttt{trim}, Val Winner)} & $\mathbf{.8060{\pm}.007}$ & $\mathbf{.8916{\pm}.0083}$ & $.8925$ & $\mathbf{.9022}$ & $\mathbf{.9746}$ & $.9445$ & $.9196$ & $.8106$ & $.0825 \to .0785$ \\
+\textbf{\texttt{A4\_lora\_raddino}} & \textbf{\texttt{RAD-DINO} + LoRA ($r{=}8, 0.34\%$)} & $.8037{\pm}.010$ & $\mathbf{.8913{\pm}.0051}$ & $.8940$ & $.9012$ & $.9743$ & $\mathbf{.9457}$ & $.9149$ & $.8133$ & $.0683 \to .0842$ \\
 \bottomrule
 \end{tabular}%
 }
+\setcounter{table}{\value{savedtable}}%
 \end{table}
+\vspace*{\fill}
+\end{landscape}%
+}
 
 \begin{enumerate}
     \item \textbf{Scratch CNN Collapse and Why Augmentation Alone Hurts (\texttt{E1}--\texttt{E4}):} Cutting labels from 100\% (\texttt{E0}: $0.6912$) to 25\% (\texttt{E1}: $0.5878$) drops test Macro-F1 by $-0.1034$, driven almost entirely by \texttt{VIRUS} F1 collapsing from $0.6266$ to $0.3339$. Notably, \textbf{\texttt{E2} yields an instructive negative result}: adding \texttt{light} augmentation alone (which edged \texttt{strong} on seed-42 val, $0.5057$ vs.\ $0.5044$) drops test Macro-F1 further to $0.5130 \pm 0.0497$ (\texttt{VIRUS} F1 $= 0.1750$). Because \texttt{BaselineCNN} has only three shallow $3\times 3$ layers ($93\text{K}$ weights) and unweighted cross-entropy, affine and contrast perturbations increase optimization variance without expanding representational capacity. Conversely, keeping raw inputs and switching solely to class-weighted label smoothing (\texttt{E3}, selected on seed-42 val at $0.6694$ over \texttt{wce} $0.6649$, \texttt{logit\_adj} $0.6618$, and unweighted \texttt{ls} $0.6126$) boosts test Macro-F1 by \textbf{$+0.0710$} ($0.5878 \to 0.6588$) and lifts \texttt{VIRUS} F1 by $+0.1995$ ($0.3339 \to 0.5334$).
@@ -398,10 +417,12 @@ Table~\ref{tab:domain_a} presents the complete 3-seed results for \textbf{Domain
 \subsection{Label-Efficiency Learning Curves (\texttt{E10}: 10\%, 25\%, 50\%, 100\%)}
 To understand how performance scales across annotation budgets, Experiment \texttt{E10} trained our three core model families across nested subsets from $10\%$ ($442$ labels) to $100\%$ ($4{,}415$ labels). Figure~\ref{fig:e10_and_ssl} (left) and Table~\ref{tab:e10} reveal a striking practical takeaway: \textbf{a frozen \texttt{RAD-DINO} linear probe trained on just 10\% of the labels ($0.8748 \pm 0.0052$, trained in $<1$~second on cached features) outperforms a scratch CNN trained on 100\% of the labels ($0.6912$) by $+0.1836$}, and nearly matches \texttt{ConvNeXt-Tiny} trained on 100\% of the labels ($0.8828$). At 100\% labels, \texttt{X1\_rad\_dino\_trim} reaches $0.9323$ test Macro-F1.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Experiment \texttt{E10} learning curve across nested stratified label fractions (Test Macro-F1, mean $\pm$ std across 3 seeds).}
 \label{tab:e10}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrr}
 \toprule
@@ -416,35 +437,39 @@ Fine-Tuned \texttt{ConvNeXt-Tiny} (\texttt{E7} family) & $0.8328 \pm 0.0155$ & $
 \end{table}
 
 \subsection{Separate Domain B (75\% Unlabeled Pool) and Paired Bootstrap Tests}
-Table~\ref{tab:domain_b} reports our separate \textbf{Domain B} track ($1{,}104$ labeled $+ 3{,}311$ unlabeled radiographs), and Table~\ref{tab:bootstrap} quantifies statistical significance via paired bootstrap resampling. On the \texttt{ConvNeXt-Tiny} backbone, \textbf{all three semi-supervised algorithms improve over supervised \texttt{E7} ($0.8311$)} using identical 25\% labeled subsets: \texttt{E8\_fm} (FixMatch, $\tau=0.95$) reaches $\mathbf{0.8611 \pm 0.0178}$ ($+0.0300$ gain) and achieves the lowest calibrated ECE in the entire project ($\mathbf{0.0398 \pm 0.0092}$), outperforming multi-round pseudo-labeling (\texttt{E8\_pl}: $0.8554$) and adaptive FreeMatch+DA (\texttt{X3}: $0.8503$, paired difference $-0.0108, p < 0.0001$).
+Table~\ref{tab:domain_b} reports our separate \textbf{Domain B} track ($1{,}104$ labeled $+ 3{,}311$ unlabeled radiographs), and Table~\ref{tab:bootstrap} quantifies statistical significance via paired bootstrap resampling. On the \texttt{ConvNeXt-Tiny} backbone, \textbf{all three semi-supervised algorithms improve over supervised \texttt{E7} ($0.8311$)} using identical 25\% labeled subsets: \texttt{E8\_fm} (FixMatch, $\tau=0.95$) reaches $\mathbf{0.8611 \pm 0.0178}$ ($+0.0300$ gain) and achieves the lowest calibrated ECE in the entire project ($\mathbf{0.0398 \pm 0.0092}$), outperforming multi-round pseudo-labeling (\texttt{E8\_pl}: $0.8554$) and adaptive FreeMatch+DA (\texttt{X3\_freematch\_da}: $0.8503$, paired difference $-0.0108, p < 0.0001$).
 
 In frozen embedding space, class-balanced self-training on raw \texttt{RAD-DINO} (\texttt{X2\_rad\_dino}) achieves the highest point test Macro-F1 across both tracks ($\mathbf{0.8983 \pm 0.0018}$, accuracy $90.71\%$). However, paired bootstrap testing against strictly supervised \texttt{X1\_rad\_dino} ($0.8926$) yields $\Delta = +0.0057$ with $95\%$ CI $[-0.0040, +0.0154]$ ($p = 0.2600$), and \texttt{X2\_rad\_dino\_trim} vs.\ \texttt{X1\_rad\_dino\_trim} yields $p = 0.8130$ (while \texttt{X2\_biomedclip} drops $-0.0116$ below \texttt{X1\_biomedclip} due to confirmation bias). Thus, unlabeled CXRs yield substantial, statistically significant gains when adapting an ImageNet ConvNet ($+3.0\%$), whereas linear decision boundaries in \texttt{RAD-DINO} space are already near saturation at 25\% labels.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{\textbf{Domain B Results} (separate track: 25\% labeled $+ 75\%$ unlabeled training pool with labels stripped; mean $\pm$ std, 3 seeds).}
 \label{tab:domain_b}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrrrrrr}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.35cm}lrrrrrrrrr}
 \toprule
 \textbf{Exp} & \textbf{Semi-Supervised Method} & \textbf{Val F1} & \textbf{Test Macro-F1} & \textbf{Bal-Acc} & \textbf{Test Acc} & \textbf{AUROC} & \textbf{NORM F1} & \textbf{BACT F1} & \textbf{VIRUS F1} & \textbf{ECE (Raw$\to$Cal)} \\
 \midrule
-\texttt{E8\_pl} & 3-Round Pseudo-Label (\texttt{E7} init, $.90$) & $.8204{\pm}.007$ & $.8554{\pm}.0200$ & $.8627$ & $.8654$ & $.9644$ & $.8758$ & $.9159$ & $.7746$ & $.0623 \to .0422$ \\
-\textbf{\texttt{E8\_fm}} & \textbf{FixMatch EMA (\texttt{E7} init, $\tau{=}0.95$)} & $\mathbf{.8232{\pm}.006}$ & $\mathbf{.8611{\pm}.0178}$ & $\mathbf{.8675}$ & $\mathbf{.8713}$ & $.9632$ & $\mathbf{.8786}$ & $\mathbf{.9211}$ & $\mathbf{.7837}$ & $.0490 \to \mathbf{.0398}$ \\
-\texttt{X3\_fmda} & FreeMatch + Dist.\ Align (\texttt{E7} init) & $.8216{\pm}.009$ & $.8503{\pm}.0215$ & $.8569$ & $.8606$ & $.9636$ & $.8666$ & $.9117$ & $.7726$ & $.0537 \to .0418$ \\
+\texttt{E8\ub pl} & 3-Round Pseudo-Label (\texttt{E7} init, $.90$) & $.8204{\pm}.007$ & $.8554{\pm}.0200$ & $.8627$ & $.8654$ & $.9644$ & $.8758$ & $.9159$ & $.7746$ & $.0623 \to .0422$ \\
+\textbf{\texttt{E8\ub fm}} & \textbf{FixMatch EMA (\texttt{E7} init, $\tau{=}0.95$)} & $\mathbf{.8232{\pm}.006}$ & $\mathbf{.8611{\pm}.0178}$ & $\mathbf{.8675}$ & $\mathbf{.8713}$ & $.9632$ & $\mathbf{.8786}$ & $\mathbf{.9211}$ & $\mathbf{.7837}$ & $.0490 \to \mathbf{.0398}$ \\
+\texttt{X3\ub freematch\ub da} & FreeMatch + Dist.\ Align (\texttt{E7} init) & $.8216{\pm}.009$ & $.8503{\pm}.0215$ & $.8569$ & $.8606$ & $.9636$ & $.8666$ & $.9117$ & $.7726$ & $.0537 \to .0418$ \\
 \midrule
-\texttt{X2\_bclip} & Self-Training on \texttt{BiomedCLIP} & $.7666{\pm}.011$ & $.8432{\pm}.0080$ & $.8511$ & $.8520$ & $.9594$ & $.9116$ & $.8623$ & $.7557$ & $.1419 \to .0925$ \\
-\texttt{X2\_trim} & Self-Training on \texttt{RAD-DINO} (\texttt{trim}) & $.8032{\pm}.010$ & $.8927{\pm}.0069$ & $.8969$ & $.9022$ & $\mathbf{.9752}$ & $\mathbf{.9459}$ & $.9196$ & $.8126$ & $.0305 \to .0808$ \\
-\textbf{\texttt{X2\_rd}} & \textbf{Self-Training on \texttt{RAD-DINO} (\texttt{raw})} & $.7930{\pm}.005$ & $\mathbf{.8983{\pm}.0018}$ & $\mathbf{.9023}$ & $\mathbf{.9071}$ & $.9708$ & $.9309$ & $\mathbf{.9344}$ & $\mathbf{.8295}$ & $.0911 \to .0900$ \\
+\texttt{X2\ub biomedclip} & Self-Training on \texttt{BiomedCLIP} & $.7666{\pm}.011$ & $.8432{\pm}.0080$ & $.8511$ & $.8520$ & $.9594$ & $.9116$ & $.8623$ & $.7557$ & $.1419 \to .0925$ \\
+\texttt{X2\ub rad\ub dino\ub trim} & Self-Training on \texttt{RAD-DINO} (\texttt{trim}) & $.8032{\pm}.010$ & $.8927{\pm}.0069$ & $.8969$ & $.9022$ & $\mathbf{.9752}$ & $\mathbf{.9459}$ & $.9196$ & $.8126$ & $.0305 \to .0808$ \\
+\textbf{\texttt{X2\ub rad\ub dino}} & \textbf{Self-Training on \texttt{RAD-DINO} (\texttt{raw})} & $.7930{\pm}.005$ & $\mathbf{.8983{\pm}.0018}$ & $\mathbf{.9023}$ & $\mathbf{.9071}$ & $.9708$ & $.9309$ & $\mathbf{.9344}$ & $\mathbf{.8295}$ & $.0911 \to .0900$ \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Paired bootstrap hypothesis tests ($2{,}000$ identical resamples over pooled 3-seed test predictions).}
 \label{tab:bootstrap}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrl}
 \toprule
@@ -462,7 +487,7 @@ In frozen embedding space, class-balanced self-training on raw \texttt{RAD-DINO}
 }
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.43\textwidth}
     \centering
@@ -472,7 +497,7 @@ In frozen embedding space, class-balanced self-training on raw \texttt{RAD-DINO}
     \centering
     \includegraphics[width=\textwidth]{figs/domain_b_ssl_diagnostics.png}
 \end{minipage}
-\caption{\textbf{Left (\texttt{E10}):} Test Macro-F1 across 10\%--100\% label budgets; 10\%-label \texttt{RAD-DINO} ($0.8748$) exceeds 100\%-label \texttt{BaselineCNN} ($0.6912$). \textbf{Right (Domain B SSL Diagnostics, Seed 42):} FixMatch (\texttt{E8\_fm}) maintains selective mask coverage and $>94\%$ pseudo-label purity, whereas FreeMatch+DA (\texttt{X3}) accepts $\approx 99\%$ of unlabeled images at $\approx 81\%$ purity, injecting $>500$ \texttt{BACTERIA}$\leftrightarrow$\texttt{VIRUS} errors.}
+\caption{\textbf{Left (\texttt{E10}):} Test Macro-F1 across 10\%--100\% label budgets; 10\%-label \texttt{RAD-DINO} ($0.8748$) exceeds 100\%-label \texttt{BaselineCNN} ($0.6912$). \textbf{Right (Domain B SSL Diagnostics, Seed 42 only):} Across epochs on seed 42, FixMatch (\texttt{E8\_fm}) keeps selective mask coverage ($17.8\%\text{--}45.3\%$) at $94.7\%\text{--}99.4\%$ pseudo-label purity ($0\text{--}65$ \texttt{BACTERIA}$\leftrightarrow$\texttt{VIRUS} errors/epoch), whereas FreeMatch+DA (\texttt{X3\_freematch\_da}) admits $99.0\%\text{--}100.0\%$ of unlabeled scans at $80.9\%\text{--}81.4\%$ purity ($535\text{--}555$ errors/epoch); final-epoch ranges across all 3 seeds ($30.9\%\text{--}53.2\%$ / $92.80\%\text{--}96.97\%$ / $24\text{--}115$ errors vs.\ $96.3\%\text{--}99.0\%$ / $81.42\%\text{--}83.16\%$ / $473\text{--}535$) are detailed in Section~\ref{sec:error_analysis}.}
 \label{fig:e10_and_ssl}
 \end{figure}
 
@@ -485,14 +510,14 @@ In frozen embedding space, class-balanced self-training on raw \texttt{RAD-DINO}
 \subsection{Class-Wise Confusion Progression and High-Confidence Failure Modes}
 Figure~\ref{fig:cm_and_cal} (top) compares row-normalized test confusion matrices ($N=624$: $234$ \texttt{NORMAL}, $242$ \texttt{BACTERIA}, $148$ \texttt{VIRUS}) on seed 42. In \textbf{\texttt{E1}}, minority collapse is stark: \textbf{$54.1\%$ ($80/148$) of true \texttt{VIRUS} radiographs are misclassified as \texttt{BACTERIA}} and $13.5\%$ ($20/148$) as \texttt{NORMAL}, yielding just $32.4\%$ viral recall. Moving to \textbf{\texttt{E7}} cuts \texttt{VIRUS}$\to$\texttt{BACTERIA} confusion nearly five-fold ($54.1\% \to 11.5\%$, $17/148$) and eliminates \texttt{VIRUS}$\to$\texttt{NORMAL} errors ($0/148$, $88.5\%$ viral recall). \textbf{\texttt{X1\_rad\_dino\_trim}} further raises \texttt{NORMAL} recall from $82.1\%$ to $90.6\%$ ($212/234$) with \textbf{zero \texttt{NORMAL}$\to$\texttt{BACTERIA} false alarms} ($0/234$).
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.98\textwidth]{figs/confusion_matrices_final.png}\\[0.2cm]
-\begin{minipage}[t]{0.53\textwidth}
+\includegraphics[width=0.86\textwidth]{figs/confusion_matrices_final.png}\\[0.15cm]
+\begin{minipage}[t]{0.48\textwidth}
     \centering
     \includegraphics[width=\textwidth]{figs/calibration_reliability.png}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.45\textwidth}
+\end{minipage}\hspace{0.02\textwidth}
+\begin{minipage}[t]{0.41\textwidth}
     \centering
     \includegraphics[width=\textwidth]{figs/gradcam_border_mass.png}
 \end{minipage}
@@ -500,15 +525,18 @@ Figure~\ref{fig:cm_and_cal} (top) compares row-normalized test confusion matrice
 \label{fig:cm_and_cal}
 \end{figure}
 
-Inspecting \texttt{E7}'s 9 highest-confidence test errors ($P_{\max} \in [0.86, 0.92]$, Figure~\ref{fig:gradcam_and_errors} right) reveals \textbf{zero high-confidence confusion between healthy lungs and bacterial pneumonia}. Instead, all confident errors fall into two clinically understandable regimes: (1) $6/9$ are \texttt{NORMAL}$\to$\texttt{VIRUS}, where prominent perihilar bronchovascular markings or bright corner markers (\texttt{"R"}/\texttt{"KV59"}) resemble mild viral interstitial haze; and (2) $3/9$ are \texttt{VIRUS}$\to$\texttt{BACTERIA}, where dense coalescent opacities—accompanied in two cases by external medical tubing/leads across the upper thorax—mimic bacterial consolidation. (As computer science students rather than radiologists, we report these strictly as visual patterns rather than clinical diagnoses.)
+{\emergencystretch=1.5em
+Inspecting \texttt{E7}'s 9 highest-confidence test errors ($P_{\max} \in [0.86, 0.92]$, Figure~\ref{fig:gradcam_and_errors} right) reveals \textbf{zero high-confidence confusion between healthy lungs and bacterial pneumonia}. Instead, all confident errors fall into two clinically understandable regimes: (1) $6/9$ are \texttt{NORMAL}$\to$\texttt{VIRUS}, where prominent perihilar bronchovascular markings or bright corner markers (\texttt{"R"}/\texttt{"KV59"}) resemble mild viral interstitial haze; and (2) $3/9$ are \texttt{VIRUS}$\to$\texttt{BACTERIA}, where dense coalescent opacities—accompanied in two cases by external medical tubing/leads across the upper thorax—mimic bacterial consolidation. (As computer science students rather than radiologists, we report these strictly as visual patterns rather than clinical diagnoses.)\par}
 
 \subsection{Did Proposed Models Stop Cheating? Quantitative Grad-CAM Border Audit}
 To test whether our accuracy gains stem from genuine lung pathology rather than Phase~1's black-border shortcut, we computed spatial \textbf{Grad-CAM} \cite{selvaraju2017gradcam} attribution maps via tensor gradient hooks (\texttt{p06/analysis.py}) across all $N=624$ test radiographs and measured the \textbf{outer-10\% border-mass score}—the fraction of total positive CAM energy falling inside the outer $22$-pixel frame (which represents $35.4\%$ of total area under a spatially uniform heatmap).
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Grad-CAM outer-10\% border-mass scores across all $N=624$ test images (seed 42; uniform baseline $= 0.3540$).}
 \label{tab:gradcam}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -522,17 +550,17 @@ To test whether our accuracy gains stem from genuine lung pathology rather than 
 }
 \end{table}
 
-Table~\ref{tab:gradcam} and Figure~\ref{fig:gradcam_and_errors} (left) provide decisive mechanistic proof. \textbf{\texttt{E1} actively exploits the shortcut}: $47.98\%$ of its Grad-CAM energy sits in the outer 10\% border, rising to \textbf{$56.39\%$ when it misclassifies an image} and $57.30\%$ on \texttt{VIRUS}. Visually (Figure~\ref{fig:gradcam_and_errors} middle column, e.g., Test \#234, \#368, \#481), \texttt{E1} places intense red activation directly on the black top/bottom padding strips ($\text{border}=0.50\text{--}0.71$) and latches onto the \texttt{"R"} corner marker (Test \#7, \#276). By contrast, \textbf{\texttt{E7} reduces border mass by 42\% relative ($0.4798 \to 0.2774$)}, dropping \texttt{NORMAL} border energy to $0.1338$, extinguishing black-bar hotspots (Test \#368 drops $0.71 \to 0.26$), and localizing attention inside the thoracic cavity.
+Table~\ref{tab:gradcam} and Figure~\ref{fig:gradcam_and_errors} (left) provide supporting evidence. \textbf{\texttt{E1} actively exploits the shortcut}: $47.98\%$ of its Grad-CAM energy sits in the outer 10\% border, rising to \textbf{$56.39\%$ when it misclassifies an image} and $57.30\%$ on \texttt{VIRUS}. Visually (Figure~\ref{fig:gradcam_and_errors} middle column, e.g., Test \#234, \#368, \#481), \texttt{E1} places intense red activation directly on the black top/bottom padding strips ($\text{border}=0.50\text{--}0.71$) and latches onto the \texttt{"R"} corner marker (Test \#7, \#276). By contrast, \textbf{\texttt{E7} reduces border mass by 42\% relative ($0.4798 \to 0.2774$)}, dropping \texttt{NORMAL} border energy to $0.1338$, extinguishing black-bar hotspots (Test \#368 drops $0.71 \to 0.26$), and localizing attention inside the thoracic cavity.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[c]{0.46\textwidth}
     \centering
-    \includegraphics[width=\textwidth,height=8.3cm,keepaspectratio]{figs/gradcam_comparison.png}
+    \includegraphics[width=\textwidth,height=6.2cm,keepaspectratio]{figs/gradcam_comparison.png}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.52\textwidth}
     \centering
-    \includegraphics[width=\textwidth,height=8.3cm,keepaspectratio]{figs/misclassified_gallery.png}
+    \includegraphics[width=\textwidth,height=6.2cm,keepaspectratio]{figs/misclassified_gallery.png}
 \end{minipage}
 \caption{\textbf{Left:} Side-by-side Grad-CAM overlays on \texttt{test}; scratch \texttt{E1} saturates top/bottom black letterbox bars and \texttt{"R"} markers, whereas \texttt{E7} attends inside lung parenchyma. \textbf{Right:} \texttt{E7}'s 9 highest-confidence test misclassifications, concentrated exclusively along \texttt{NORMAL}$\to$\texttt{VIRUS} ($6/9$) and \texttt{VIRUS}$\to$\texttt{BACTERIA} ($3/9$).}
 \label{fig:gradcam_and_errors}
@@ -541,7 +569,7 @@ Table~\ref{tab:gradcam} and Figure~\ref{fig:gradcam_and_errors} (left) provide d
 \subsection{Why Strict FixMatch Beat Adaptive FreeMatch, Calibration, and Dedup Check}
 \textbf{SSL Purity vs.\ Coverage Trade-off:} Why did adaptive \texttt{X3\_freematch\_da} ($0.8503$) trail fixed-threshold \texttt{E8\_fm} ($0.8611$, $p < 0.0001$)? Read-only diagnostic evaluation against the hidden 75\% labels (Figure~\ref{fig:e10_and_ssl} right) reveals that because both models warm-started from an already confident \texttt{E7} checkpoint, FreeMatch's self-adaptive threshold rapidly admitted \textbf{$96.3\%\text{--}99.0\%$} of all unlabeled scans, lowering pseudo-label accuracy to $81.42\%\text{--}83.16\%$ ($473\text{--}535$ \texttt{BACTERIA}$\leftrightarrow$\texttt{VIRUS} errors per epoch). FixMatch's strict $\tau=0.95$ gate selected only the cleanest $30.9\%\text{--}53.2\%$ of unlabeled scans at \textbf{$92.80\%\text{--}96.97\%$ accuracy} ($24\text{--}115$ errors), preventing confirmation bias.
 
-\textbf{Probability Calibration \& \texttt{S1} Sensitivity:} Validation-fitted temperature scaling ($T^* \approx 0.83\text{--}1.07$) substantially improved neural network confidence reliability without changing accuracy (Figure~\ref{fig:cm_and_cal} bottom left), cutting \texttt{E3} ECE from $0.1130 \to 0.0673$, \texttt{E7} from $0.0751 \to 0.0412$, and \texttt{E8\_fm} from $0.0490 \to \mathbf{0.0398}$. On \texttt{RAD-DINO} probes/LoRA, fitting $T^*$ on skewed \texttt{val} slightly increased test ECE ($0.0717 \to 0.0812$ on \texttt{X1\_rad\_dino}) due to the \texttt{val}-vs-\texttt{test} prior shift. Finally, our post-hoc \textbf{\texttt{S1} deduplicated-test check}—removing all $18$ test images matching \texttt{train}, \texttt{val}, or prior \texttt{test} scans by SHA-256 or $\texttt{pHash} \le 2$ ($N=606$ kept; Appendix Table~\ref{tab:s1_dedup})—changed Macro-F1 by at most $|\Delta| \le 0.0032$ across every model (\texttt{E1}: $-0.0027$, \texttt{E7}: $+0.0001$, \texttt{X1\_trim}: $+0.0020$, \texttt{E8\_fm}: $-0.0007$), proving near-duplicates did not inflate our findings.
+\textbf{Probability Calibration \& \texttt{S1} Sensitivity:} Validation-fitted temperature scaling ($T^* \approx 0.83\text{--}1.07$) substantially improved neural network confidence reliability without changing accuracy (Figure~\ref{fig:cm_and_cal} bottom left), cutting \texttt{E3} ECE from $0.1130 \to 0.0673$, \texttt{E7} from $0.0751 \to 0.0412$, and \texttt{E8\_fm} from $0.0490 \to \mathbf{0.0398}$. On \texttt{RAD-DINO} probes/LoRA, fitting $T^*$ on skewed \texttt{val} slightly increased test ECE ($0.0717 \to 0.0812$ on \texttt{X1\_rad\_dino}) due to the \texttt{val}-vs-\texttt{test} prior shift. Finally, our post-hoc \textbf{\texttt{S1} deduplicated-test check}—removing all $18$ test images matching \texttt{train}, \texttt{val}, or prior \texttt{test} scans by SHA-256 or $\texttt{pHash} \le 2$ ($N=606$ kept; Appendix Table~\ref{tab:s1_dedup})—changed Macro-F1 by at most $|\Delta| \le 0.0032$ across every model (\texttt{E1}: $-0.0027$, \texttt{E7}: $+0.0001$, \texttt{X1\_rad\_dino\_trim}: $+0.0020$, \texttt{E8\_fm}: $-0.0007$), suggesting near-duplicates did not materially inflate our findings.
 
 % ============================================================================
 % SECTION 6: LIMITATIONS AND CONCLUSION
@@ -550,7 +578,7 @@ Table~\ref{tab:gradcam} and Figure~\ref{fig:gradcam_and_errors} (left) provide d
 
 \textbf{Limitations:} Four constraints bound the external validity of our study: (1) \emph{Single-institution cohort:} all radiographs originate from pediatric patients (ages 1--5) at a single hospital \cite{kermany2018identifying}, so generalization to adult chests, portable ICU scanners, or external hospitals remains untested; (2) \emph{Split shift:} official \texttt{val} and \texttt{test} differ significantly in class priors ($\chi^2=40.19$), which limits post-hoc temperature scaling fitted on \texttt{val}; (3) \emph{Inherent radiographic ambiguity:} bacterial and viral pneumonia frequently overlap radiographically (including mixed co-infections) and cannot be definitively separated from imaging alone without microbiological assays; and (4) \emph{Pretraining corpus overlap risk:} while zero test leakage occurred in our pipeline, public medical foundation models (\texttt{RAD-DINO}, \texttt{BiomedCLIP}) are pretrained on large public corpora whose domain distribution may resemble benchmark CXRs more closely than prospective clinical scans. Future work should incorporate explicit lung-field U-Net segmentation masks, label-shift-aware calibration (e.g., prior-adjusted temperature scaling), and external multi-center validation.
 
-\textbf{Conclusion:} Addressing CS320 P06 under a strict 25\% label budget ($1{,}104$ images), we demonstrated that naive scratch CNN training fails ($0.5878$ Macro-F1) due to minority \texttt{VIRUS} collapse and $48.0\%$ reliance on letterbox border artifacts. Through controlled single-factor ablations, we showed that class-weighted label smoothing ($+0.0710$), fine-tuned \texttt{ConvNeXt-Tiny} transfer (\texttt{E7}: $0.8311$, $-42\%$ border reliance), and radiology-specific self-supervised representations (\texttt{RAD-DINO} linear probing \texttt{X1\_rad\_dino\_trim}: $\mathbf{0.8916}$ and $0.34\%$-parameter LoRA \texttt{A4}: $\mathbf{0.8913}$) dramatically close and surpass the full-data scratch gap—even at 10\% labels ($0.8748$). When unlabeled radiographs are available in a separate track (Domain B), high-threshold FixMatch (\texttt{E8\_fm}: $\mathbf{0.8611}$, $\mathrm{ECE}=0.0398$) reliably boosts ConvNet features whenever pseudo-label purity is prioritized over raw coverage. An interactive educational demo (\texttt{demo/app.py}) packages calibrated inference and live Grad-CAM border diagnostics with explicit non-clinical safeguards.
+\textbf{Conclusion:} Addressing CS320 P06 under a strict 25\% label budget ($1{,}104$ images), we demonstrated that naive scratch CNN training fails ($0.5878$ Macro-F1) due to minority \texttt{VIRUS} collapse and $48.0\%$ reliance on letterbox border artifacts. Through controlled single-factor ablations, we showed that class-weighted label smoothing ($+0.0710$), fine-tuned \texttt{ConvNeXt-Tiny} transfer (\texttt{E7}: $0.8311$, $-42\%$ border reliance), and radiology-specific self-supervised representations (\texttt{RAD-DINO} linear probing \texttt{X1\_rad\_dino\_trim}: $\mathbf{0.8916}$ and $0.34\%$-parameter LoRA \texttt{A4\_lora\_raddino}: $\mathbf{0.8913}$) dramatically close and surpass the full-data scratch gap—even at 10\% labels ($0.8748$). When unlabeled radiographs are available in a separate track (Domain B), high-threshold FixMatch (\texttt{E8\_fm}: $\mathbf{0.8611}$, $\mathrm{ECE}=0.0398$) reliably boosts ConvNet features whenever pseudo-label purity is prioritized over raw coverage. An interactive educational demo (\texttt{demo/app.py}) packages calibrated inference and live Grad-CAM border diagnostics with explicit non-clinical safeguards.
 
 % ============================================================================
 % SECTION 7: INDIVIDUAL CONTRIBUTIONS
@@ -559,10 +587,11 @@ Table~\ref{tab:gradcam} and Figure~\ref{fig:gradcam_and_errors} (left) provide d
 
 All group members collaborated on study design, code reviews, and viva preparation, and every member understands the full end-to-end pipeline, mathematical formulations, and experimental findings. Specific primary ownership was divided as follows:
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
-\small
-\begin{tabularx}{\textwidth}{l l X}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l l >{\raggedright\arraybackslash}X}
 \toprule
 \textbf{Group Member} & \textbf{Reg. / CMS No.} & \textbf{Owned Deliverables \& Technical Contributions} \\
 \midrule
@@ -578,6 +607,7 @@ All group members collaborated on study design, code reviews, and viva preparati
 % ============================================================================
 % REFERENCES & ACKNOWLEDGEMENTS (Excluded from 8--12 body page count)
 % ============================================================================
+\FloatBarrier
 \newpage
 \section*{Acknowledgements and AI Tool Usage Declaration}
 We thank the authors of MedIMeta \cite{woerner2025medimeta} and Kermany et al.\ \cite{kermany2018identifying} for making standardized pediatric chest radiographs publicly available under CC BY-SA 4.0, as well as the open-source teams behind PyTorch, Torchvision, scikit-learn, HuggingFace Transformers (\texttt{microsoft/rad-dino}, \texttt{facebook/dinov2-base}), and OpenCLIP (\texttt{BiomedCLIP}).
@@ -597,10 +627,12 @@ We thank the authors of MedIMeta \cite{woerner2025medimeta} and Kermany et al.\ 
 \subsection{Validation-Only Hyperparameter \& Ablation Selection Log (Seed 42)}
 Table~\ref{tab:tuning_app} summarizes single-seed validation candidates logged in \texttt{results/tuning\_log.md} prior to 3-seed expansion. None of the non-selected candidates below were ever evaluated on the test set.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Seed-42 validation tuning log across loss functions, backbones, and Phase~1 controlled preprocessing ablations.}
 \label{tab:tuning_app}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrrl}
 \toprule
@@ -616,11 +648,13 @@ Phase-1 Preproc (\texttt{E6}) & \texttt{raw} / \texttt{A1\_trim} / \texttt{A3\_s
 }
 \end{table}
 
-\subsection{\texttt{S1} De-Duplicated Test Sensitivity Table ($N = 606 / 624$ Kept)}
-\begin{table}[H]
+\subsection{\texttt{S1} De-Duplicated Test Sensitivity Table (\texorpdfstring{$N = 606 / 624$}{N = 606/624} Kept)}
+\begin{table}[!htbp]
 \centering
 \caption{Post-hoc test evaluation removing $18$ test scans matching \texttt{train}/\texttt{val}/prior-\texttt{test} by SHA-256 or $\texttt{pHash} \le 2$.}
 \label{tab:s1_dedup}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrr}
 \toprule
