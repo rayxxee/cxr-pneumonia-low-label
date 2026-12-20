@@ -72,4 +72,6 @@ Label-efficient 3-class chest X-ray classification (`NORMAL`, `BACTERIA`, `VIRUS
 - `demo/app.py` — Grad-CAM + calibrated inference demo (course project demo only; not a medical device)
 - `results/` — Script outputs (`domain_a/`, `domain_b/`, `final/`, `summary_tables.json`, `gradcam_border_mass.json`, `run_log.md`, `tuning_log.md`, `test_access.log`)
 - `reports/` — `env.md`, `data_audit.md`, `literature_notes.md`, `phase_0_findings.md`–`phase_4_error_analysis.md`, `final_report_support.md`, `open_questions.md`, `tables_*.md`, `figs/*.png`
+- `overleaf_report/` — NUST CS320 Overleaf LaTeX Technical Report (`main.tex`, `references.bib`, `figs/`, compiled `CS320_P06_Technical_Report.pdf`, and ready-to-upload `CS320_P06_Overleaf_Report.zip`)
+- `overleaf_presentation/` — NUST CS320 7-Minute Beamer Presentation & Viva Guide (`slides.tex`, `figs/`, compiled `CS320_P06_Presentation_Slides.pdf`, `CS320_P06_Overleaf_Presentation.zip`, and `speaker_notes_and_viva_prep.md`)
 - `implementation.md` & `AI_USAGE.md` — Project rules, changelog, and AI provenance log

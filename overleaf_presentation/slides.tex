@@ -1,0 +1,351 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+
+% ============================================================================
+% UNIVERSAL ENGINE COMPATIBILITY (Overleaf pdfLaTeX / XeLaTeX + Local Tectonic)
+% ============================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+% ============================================================================
+% EDIT GROUP & MEMBER DETAILS HERE BEFORE FINAL PRESENTATION
+% ============================================================================
+\newcommand{\ProjectID}{CS320 — Project P06}
+\newcommand{\GroupNumber}{Group [XX]}
+\newcommand{\MemberOneName}{Rayyan [Last Name]}
+\newcommand{\MemberOneReg}{[CMS / Reg. 1]}
+\newcommand{\MemberTwoName}{[Member 2 Name]}
+\newcommand{\MemberTwoReg}{[CMS / Reg. 2]}
+\newcommand{\MemberThreeName}{[Member 3 Name]}
+\newcommand{\MemberThreeReg}{[CMS / Reg. 3]}
+
+\definecolor{nustblue}{RGB}{15,56,108}
+\definecolor{tealbox}{RGB}{18,115,108}
+\definecolor{alertred}{RGB}{180,50,35}
+\definecolor{softbg}{RGB}{244,247,252}
+
+\setbeamercolor{structure}{fg=nustblue}
+\setbeamercolor{frametitle}{bg=nustblue,fg=white}
+\setbeamercolor{title}{bg=nustblue,fg=white}
+\setbeamercolor{block title}{bg=nustblue,fg=white}
+\setbeamercolor{block body}{bg=softbg,fg=black}
+\setbeamercolor{block title alerted}{bg=alertred,fg=white}
+\setbeamercolor{block body alerted}{bg=red!5,fg=black}
+\setbeamercolor{block title example}{bg=tealbox,fg=white}
+\setbeamercolor{block body example}{bg=teal!6,fg=black}
+
+\title[\ProjectID\ (\GroupNumber)]{\textbf{Label-Efficient 3-Class Pediatric Pneumonia Classification\\Using Only 25\% Training Labels}}
+\subtitle{National University of Sciences \& Technology (NUST) — SEECS $\mid$ CS320 Fall 2026 (\ProjectID)}
+\author[\GroupNumber]{\textbf{\GroupNumber:} \MemberOneName\ (\MemberOneReg) $\cdot$ \MemberTwoName\ (\MemberTwoReg) $\cdot$ \MemberThreeName\ (\MemberThreeReg)}
+\date[Dec 24, 2026 | Edu. Only]{December 24, 2026 $\mid$ \textit{Educational Course Project Only — Not a Medical Device}}
+
+\begin{document}
+
+% ============================================================================
+% SLIDE 1: TITLE & PROBLEM DESCRIPTION (30 sec)
+% ============================================================================
+\begin{frame}
+\titlepage
+\vspace{-0.62cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{block}{\footnotesize Clinical \& Machine Learning Motivation}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Why 3 classes matter:} Healthy lungs (\texttt{NORMAL}) vs.\ \texttt{BACTERIA} (needs urgent antibiotics) vs.\ \texttt{VIRUS} (avoid unnecessary antibiotics).
+    \item \textbf{Label bottleneck:} Hospitals collect thousands of chest X-rays, but specialist pediatric radiologist grading is scarce and costly.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{exampleblock}{\footnotesize Assigned P06 Objective (30s Overview)}
+\footnotesize
+\begin{itemize}
+    \item Train with \textbf{only a stratified 25\%} ($1{,}104$ images) of MedIMeta's training labels across 3 seeds ($42, 123, 2026$).
+    \item Keep official \texttt{val} ($817$) and \texttt{test} ($624$) untouched; beat scratch CNN \& test whether unlabeled 75\% helps without leaking labels.
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 2: DATASET, TASK & AUDIT DISCOVERIES (45 sec)
+% ============================================================================
+\begin{frame}{1. Dataset, Task \& Critical Phase-1 Audit Discoveries \hfill {\footnotesize [45 sec]}}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.53\textwidth}
+\begin{itemize}
+    \item \textbf{MedIMeta \texttt{pneumonia}} (\texttt{disease class}, Kermany \textit{Cell} 2018): $5{,}856$ grayscale $1{\times}224{\times}224$ \texttt{uint8} pediatric CXRs.
+    \item \textbf{Splits \& Restrictions:} \texttt{train}$=4{,}415 \to$ \textbf{25\% $=1{,}104$} (\texttt{290 N / 527 B / 287 V}, $1.84{\times}$ imbalance); \texttt{val}$=817$; locked \texttt{test}$=624$.
+    \item \textbf{Zero Patient Leakage:} $0$ shared \texttt{patient\_id}s and $0$ exact SHA-256 duplicates across splits ($9$ test \texttt{pHash}$\le 2$ near-matches checked in \texttt{S1}).
+    \item \textbf{Val-vs-Test Shift ($\chi^2 = 40.19, p = 1.9{\times}10^{-9}$):} \texttt{val} is $52.8\%$ \texttt{BACTERIA} vs.\ \texttt{test} $38.8\%$ $\Rightarrow$ select strictly by \textbf{unweighted Macro-F1}.
+\end{itemize}
+\vspace{0.05cm}
+\begin{alertblock}{Hidden Trap: The Black-Border Letterbox Shortcut!}
+Wider pneumonia scans get thicker black top/bottom padding bars ($33\text{--}36\%$ zero pixels vs.\ $23.6\%$ \texttt{NORMAL}). A probe seeing \textbf{only the outer 10\% border} ($180{\times}180$ lungs erased!) hits \textbf{0.6785 Val Macro-F1} vs.\ $0.3333$ chance!
+\end{alertblock}
+\end{column}
+\begin{column}{0.45\textwidth}
+\centering
+\includegraphics[width=0.96\textwidth,height=3.65cm,keepaspectratio]{figs/sample_grid_per_class.png}\\[0.12cm]
+\includegraphics[width=0.96\textwidth,height=3.0cm,keepaspectratio]{figs/class_balance_by_split.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 3: MANDATORY BASELINE MODEL (45 sec)
+% ============================================================================
+\begin{frame}{2. Mandatory Scratch CNN Baseline (\texttt{E1} / B-25) \& Initial Fixes \hfill {\footnotesize [45 sec]}}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}
+\begin{block}{\footnotesize Approved Scratch Baseline (\texttt{E1}, 93,059 Params)}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Architecture:} 3 blocks of $[\text{Conv }3{\times}3\ (32{\to}64{\to}128) + \text{ReLU} + \text{MaxPool }2{\times}2] \to \text{Global Avg Pool} \to \text{Linear}(128{\to}3)$.
+    \item \textbf{Protocol:} Random init (no pretraining), raw $224{\times}224$ pixels, plain cross-entropy, AdamW ($\text{lr}=10^{-3}$, $\text{BS}=64$).
+    \item \textbf{\texttt{E0} Upper Scratch Ref:} Same CNN trained on 100\% labels ($4{,}415$ imgs).
+\end{itemize}
+\end{block}
+\vspace{-0.1cm}
+\begin{alertblock}{\footnotesize Why Scratch \texttt{E1} Fails at 25\% Labels}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Minority Collapse:} Test Macro-F1 $=$ \textbf{0.5878 $\pm$ 0.0186} (\texttt{VIRUS} F1 $=$ \textbf{0.3339}; $54.1\%$ of viral scans misclassified as \texttt{BACTERIA}).
+    \item \textbf{Border Cheating:} $48.0\%$ of \texttt{E1}'s Grad-CAM energy sits in the outer 10\% black bars \& \texttt{"R"} markers ($56.4\%$ on errors!).
+\end{itemize}
+\end{alertblock}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{exampleblock}{\footnotesize First Controlled Ablations on Scratch CNN}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Run} & \textbf{Test F1} & \textbf{VIRUS F1} & \textbf{Finding} \\
+\midrule
+\texttt{E1} (25\% raw CE) & $.5878$ & $.3339$ & Viral collapse \\
+\texttt{E0} (100\% raw CE) & $.6912$ & $.6266$ & $+.1034$ full-data gap \\
+\textbf{\texttt{E2} (+light aug)} & \textbf{.5130} & \textbf{.1750} & \textbf{Negative:} hurts 93K CNN \\
+\textbf{\texttt{E3} (+weighted\_ls)} & \textbf{.6588} & \textbf{.5334} & \textbf{+.0710 F1} rescue! \\
+\texttt{E4} (aug + wLS) & $.6499$ & $.5196$ & Aug still drags 93K CNN \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{0.1cm}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Key lesson:} Under-parameterized 93K CNN cannot absorb augmentation variance from scratch (\texttt{E2}), whereas \textbf{Class-Weighted Label Smoothing} ($\varepsilon=0.05$, \texttt{E3}) balances class gradients and jumps $+7.1\%$ Macro-F1.
+\end{itemize}
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 4: PROPOSED APPROACH (90 sec)
+% ============================================================================
+\begin{frame}{3. Proposed Approach: Two Unconfounded Domains \hfill {\footnotesize [90 sec]}}
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={rectangle, rounded corners=3pt, draw=nustblue, thick, fill=softbg, align=center, font=\scriptsize, minimum height=0.92cm, inner sep=4pt},
+    domA/.style={rectangle, rounded corners=3pt, draw=nustblue, thick, fill=blue!6, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=4pt},
+    domB/.style={rectangle, rounded corners=3pt, draw=tealbox, thick, fill=teal!7, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=4pt},
+    gate/.style={rectangle, rounded corners=3pt, draw=alertred, very thick, fill=orange!8, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=nustblue}
+]
+\node[box] (d25) {\textbf{25\% Labeled ($1{,}104$)}\\Seeds $42, 123, 2026$};
+\node[box, below=0.35cm of d25, draw=tealbox] (d75) {\textbf{75\% Unlabeled ($3{,}311$)}\\True labels stripped};
+
+\node[domA, right=0.6cm of d25, yshift=0.52cm, minimum width=4.6cm] (p1) {\textbf{Domain A1 — Fine-Tuned ConvNet (\texttt{E7})}\\ImageNet \texttt{ConvNeXt-Tiny} ($27.8\text{M}$) + Diff.\ LR ($5\text{e-}5$/$5\text{e-}4$) + \texttt{light} aug + \texttt{wLS}};
+\node[domA, below=0.2cm of p1, minimum width=4.6cm] (p2) {\textbf{Domain A2 — Radiology Foundation (\texttt{X1}, \texttt{A4})}\\\texttt{letterbox\_trim} + Frozen \textbf{\texttt{RAD-DINO}} L2 Probe \emph{or} \textbf{Rank-8 LoRA} ($0.34\%$ params)};
+\node[domB, below=0.2cm of p2, minimum width=4.6cm] (p3) {\textbf{Separate Domain B — Semi-Supervised (\texttt{E8\_fm}, \texttt{X3}, \texttt{X2})}\\Warm-start \texttt{E7} + \textbf{FixMatch} ($\tau{=}0.95$, EMA) vs.\ \textbf{FreeMatch+DA} \& \texttt{X2} Self-Train};
+
+\node[gate, right=0.65cm of p2, minimum width=3.3cm] (val) {\textbf{Val Gate ($N{=}817$)}\\Select by \textbf{Macro-F1}\\+ Fit Temp.\ $T^*$};
+\node[gate, right=0.45cm of val, fill=red!7, minimum width=3.0cm] (tst) {\textbf{Locked Test ($N{=}624$)}\\1-Read \texttt{--final} Guard\\+ Grad-CAM Audit};
+
+\draw[arr] (d25.east) -- ++(0.25,0) |- (p1.west);
+\draw[arr] (d25.east) -- (p2.west);
+\draw[arr, draw=tealbox] (d25.east) -- ++(0.25,0) |- ([yshift=0.12cm]p3.west);
+\draw[arr, draw=tealbox] (d75.east) -- ([yshift=-0.12cm]p3.west);
+\draw[arr] (p1.east) -- ++(0.25,0) |- ([yshift=0.15cm]val.west);
+\draw[arr] (p2.east) -- (val.west);
+\draw[arr, draw=tealbox] (p3.east) -- ++(0.25,0) |- ([yshift=-0.15cm]val.west);
+\draw[arr, draw=alertred] (val) -- (tst);
+\end{tikzpicture}%
+}
+\vspace{0.1cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Why \texttt{RAD-DINO} + \texttt{letterbox\_trim} (\texttt{X1}):} Pretrained via self-supervision purely on chest radiographs; cropping black padding bars sharpens frozen ViT global tokens.
+    \item \textbf{Why Rank-8 LoRA (\texttt{A4}):} $W_0 x + \frac{\alpha}{r}BAx$ updates just \textbf{297K / 86.9M ($0.34\%$)} weights on attention \texttt{Q/V}—adapting features without overfitting $1{,}104$ labels.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Why Weighted Label Smoothing (\texttt{wLS}):} Inverse class weights equalize \texttt{VIRUS} vs.\ \texttt{BACTERIA} gradient impact; $\varepsilon{=}0.05$ curbs small-sample overconfidence.
+    \item \textbf{Why FixMatch ($\tau{=}0.95$) vs.\ FreeMatch+DA:} Tests whether strict high-confidence pseudo-label \emph{purity} beats adaptive high-\emph{coverage} thresholding on imbalanced CXRs.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 5: EXPERIMENTAL SETUP (45 sec)
+% ============================================================================
+\begin{frame}{4. Controlled Experimental Setup \& Anti-Leakage Discipline \hfill {\footnotesize [45 sec]}}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+\begin{block}{Strict Controlled Protocol}
+\begin{itemize}
+    \item \textbf{3 Nested Stratified Seeds ($42, 123, 2026$):} Low Jaccard overlap ($0.126\text{--}0.146$); exact same 25\% subsets across all models; $10\%/25\%/50\%/100\%$ nested curves (\texttt{E10}).
+    \item \textbf{CXR-Safe Augmentations:} Horizontal flip, $\pm 10^\circ$ affine, $\pm 10\%$ brightness/contrast (\emph{zero vertical flips or lung-cutting crops}).
+    \item \textbf{Compute:} Colab \texttt{NVIDIA L4} ($22\text{ GB}$) \& \texttt{Tesla T4} ($14.6\text{ GB}$) with FP16 AMP; epoch checkpointing \& auto-resume.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{Code-Enforced Test Independence \& Tests}
+\begin{itemize}
+    \item \textbf{Validation-Only Tuning:} All losses, backbones (\texttt{ResNet18}, \texttt{DenseNet121}, \texttt{ConvNeXt}), and preprocessors chosen strictly on \texttt{val} Macro-F1.
+    \item \textbf{Single-Read Lock:} \texttt{--final} logs cryptographic hash to \texttt{test\_access.log} (\textbf{87 unique reads}, $0$ duplicates) and refuses re-runs.
+    \item \textbf{20/20 \texttt{pytest} Suite:} Verifies metrics, BatchNorm eval freeze, and \textbf{zero hidden-label leakage} in Domain B SSL.
+    \item \textbf{Metrics:} Macro-F1 (primary), per-class F1, Bal-Acc, OvR AUROC, 15-bin ECE (val-fitted $T^*$), $2{,}000$-sample paired bootstrap.
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 6: RESULTS & COMPARATIVE ANALYSIS (90 sec)
+% ============================================================================
+\begin{frame}{5. Results \& Comparative Analysis (3-Seed Mean $\pm$ Std) \hfill {\footnotesize [90 sec]}}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.57\textwidth}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Track / ID} & \textbf{Model} & \textbf{Val F1} & \textbf{Test F1} & \textbf{AUROC} & \textbf{VIRUS} & \textbf{Cal ECE} \\
+\midrule
+A: \texttt{E1} & Scratch 93K CNN (25\%) & .6220 & .5878$\pm$.019 & .8273 & .3339 & .0782 \\
+A: \texttt{E0} & Scratch 93K CNN (100\%) & .7286 & .6912$\pm$.021 & .9005 & .6266 & .0781 \\
+A: \texttt{E3} & \texttt{E1} + \texttt{weighted\_ls} & .6649 & .6588$\pm$.011 & .8396 & .5334 & .0673 \\
+A: \texttt{E7} & \texttt{ConvNeXt-Tiny} (25\%) & \textbf{.8172} & .8311$\pm$.033 & .9613 & .7483 & \textbf{.0412} \\
+A: \texttt{X1\_dv2} & \texttt{DINOv2-base} probe & .7776 & .8181$\pm$.010 & .9517 & .7195 & .0692 \\
+A: \texttt{X1\_bclip} & \texttt{BiomedCLIP} probe & .7896 & .8548$\pm$.014 & .9547 & .7622 & .0790 \\
+\textbf{A: \texttt{A4\_lora}} & \textbf{\texttt{RAD-DINO} + LoRA (.34\%)} & .8037 & \textbf{.8913$\pm$.005} & .9743 & \textbf{.8133} & .0842 \\
+\textbf{A: \texttt{X1\_trim}} & \textbf{\texttt{RAD-DINO} + trim (Val\#1)} & \textbf{.8060} & \textbf{.8916$\pm$.008} & \textbf{.9746} & .8106 & .0785 \\
+\midrule
+B: \texttt{E8\_pl} & Pseudo-Label (\texttt{E7} init) & .8204 & .8554$\pm$.020 & .9644 & .7746 & .0422 \\
+\textbf{B: \texttt{E8\_fm}} & \textbf{FixMatch ($\tau{=}.95$, \texttt{E7})} & \textbf{.8232} & \textbf{.8611$\pm$.018} & .9632 & \textbf{.7837} & \textbf{.0398} \\
+B: \texttt{X3\_fmda} & FreeMatch + Dist.\ Align & .8216 & .8503$\pm$.022 & .9636 & .7726 & .0418 \\
+\textbf{B: \texttt{X2\_rd}} & \textbf{\texttt{RAD-DINO} Self-Train} & .7930 & \textbf{.8983$\pm$.002} & .9708 & \textbf{.8295} & .0900 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{0.08cm}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Paired Bootstrap:} \texttt{E7} beats \texttt{E1} by \textbf{+0.2411} ($p{<}10^{-4}$); \texttt{X1\_trim} beats \texttt{E7} by \textbf{+0.0608} ($p{<}10^{-4}$); \texttt{E8\_fm} beats \texttt{E7} by \textbf{+0.0300} \& \texttt{X3} by $+0.0108$ ($p{<}10^{-4}$); \texttt{X2\_rd} vs.\ \texttt{X1\_rd} (.8926) is $+.0057$ ($p{=}0.26$, saturated).
+\end{itemize}
+\end{column}
+\begin{column}{0.41\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figs/learning_curves_e10.png}
+\vspace{-0.15cm}
+\begin{exampleblock}{\footnotesize Headline Label-Efficiency Finding}
+\scriptsize
+With \textbf{only 10\% labels ($442$ X-rays)}, frozen \texttt{RAD-DINO} (\textbf{0.8748}) beats the \textbf{100\%-label scratch CNN} ($0.6912$) by \textbf{+18.4\%}! At 100\% labels, \texttt{RAD-DINO} hits \textbf{0.9323}.
+\end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 7: ERROR ANALYSIS, LIMITATIONS & CONCLUSION (60 sec)
+% ============================================================================
+\begin{frame}{6. Error Analysis, Shortcut Proof, Limitations \& Conclusion \hfill {\footnotesize [60 sec]}}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.54\textwidth}
+\centering
+\includegraphics[width=\textwidth]{figs/confusion_matrices_final.png}\\[0.08cm]
+\begin{itemize}
+    \footnotesize
+    \item \textbf{Viral Collapse Solved:} \texttt{VIRUS}$\to$\texttt{BACTERIA} drops $54.1\%$ (\texttt{E1}) $\to 11.5\%$ (\texttt{E7}/\texttt{X1}); $0$ \texttt{NORMAL}$\to$\texttt{BACTERIA} errors in \texttt{X1\_trim}.
+    \item \textbf{Stopped Border Cheating (Grad-CAM, $N{=}624$):} Outer-10\% border mass drops \textbf{42\% relative} ($0.4798$ in \texttt{E1}, $0.5639$ on errors $\to$ \textbf{0.2774} in \texttt{E7}), moving off black bars/\texttt{"R"} markers into lungs.
+    \item \textbf{Why FixMatch Beat FreeMatch:} Strict $\tau{=}0.95$ kept \textbf{92.8--97.0\%} pseudo-label purity ($31\text{--}53\%$ mask), whereas FreeMatch accepted $96\text{--}99\%$ at $81\text{--}83\%$ purity ($\sim 500$ B$\leftrightarrow$V errors).
+    \item \textbf{Limitations \& Takeaway:} Single pediatric center, \texttt{val}/\texttt{test} shift, B/V X-ray overlap ($\texttt{S1}$ dedup shift $\le 0.32\%$). \textbf{Conclusion:} Domain radiology SSL + LoRA/purity-first SSL solves 25\% label scarcity.
+\end{itemize}
+\end{column}
+\begin{column}{0.44\textwidth}
+\centering
+\includegraphics[width=0.92\textwidth,height=4.7cm,keepaspectratio]{figs/gradcam_comparison.png}\\[0.08cm]
+\includegraphics[width=0.98\textwidth,height=2.15cm,keepaspectratio]{figs/domain_b_ssl_diagnostics.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================================
+% SLIDE 8: INDIVIDUAL CONTRIBUTIONS & DEMO (15 sec)
+% ============================================================================
+\begin{frame}{7. Individual Contributions \& Educational Demonstration \hfill {\footnotesize [15 sec]}}
+\vspace{-0.15cm}
+\begin{table}
+\centering
+\scriptsize
+\begin{tabular}{p{2.7cm} p{1.9cm} >{\raggedright\arraybackslash}p{8.8cm}}
+\toprule
+\textbf{Member} & \textbf{CMS / Reg.} & \textbf{Primary Contributed Work (All Members Prepared on Full Pipeline)} \\
+\midrule
+\textbf{\MemberOneName} & \MemberOneReg & Error analysis, tensor-hook Grad-CAM outer-10\% border-mass audit, temperature calibration, \texttt{S1} dedup sensitivity, interactive \texttt{demo/app.py}, report \& slides. \\
+\addlinespace[2pt]
+\textbf{\MemberTwoName} & \MemberTwoReg & Phase 0--1 dataset/leakage/shortcut audit (\texttt{scripts/audit.py}), nested subset builder, scratch \texttt{BaselineCNN} (\texttt{E0}--\texttt{E4}), fine-tuned ConvNets (\texttt{E5}--\texttt{E7}), \texttt{test\_access.log}. \\
+\addlinespace[2pt]
+\textbf{\MemberThreeName} & \MemberThreeReg & Foundation feature probes (\texttt{RAD-DINO}, \texttt{BiomedCLIP}, \texttt{DINOv2}, \texttt{E10}), ViT LoRA injection (\texttt{A4}), Domain B zero-leakage SSL (\texttt{E8}, \texttt{X2}, \texttt{X3}), paired bootstrap tests. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{-0.15cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.64\textwidth}
+\begin{exampleblock}{\footnotesize Runnable Interactive Demo (\texttt{python demo/app.py --tag E7})}
+\scriptsize
+Loads our trained \texttt{E7} checkpoint, displays temperature-calibrated 3-class probabilities, renders live Grad-CAM lung overlay + outer-10\% border-mass diagnostic, and enforces an explicit \textbf{educational-only (non-medical-device)} disclaimer.
+\end{exampleblock}
+\end{column}
+\begin{column}{0.34\textwidth}
+\begin{alertblock}{\footnotesize Ready for Q\&A / Viva}
+\scriptsize
+\centering
+\textbf{Thank You!}\\
+Code, 20/20 tests, logs \& JSON artifacts verified.
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}
